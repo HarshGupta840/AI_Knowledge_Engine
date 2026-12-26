@@ -1,3 +1,5 @@
+#finds files and extracts basic metadata
+
 from pathlib import Path
 
 filepath=Path(__file__).resolve().parent.parent.parent.parent

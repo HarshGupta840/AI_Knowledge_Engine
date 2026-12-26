@@ -12,8 +12,12 @@ dependencies = [
     "pydantic",
     "pydantic-settings",
     "python-dotenv",
-    "sqlalchemy".
-    "psycopg[binary]"
+    "sqlalchemy",
+    "psycopg[binary]",
+    "langchain-text-splitters",
+    "sentence-transformers",
+    "qdrant-client",
+    "portalocker",
 ]
 
 [tool.setuptools.packages.find]

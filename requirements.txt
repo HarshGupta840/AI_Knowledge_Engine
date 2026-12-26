@@ -3,3 +3,5 @@ pydantic-settings
 python-dotenv 
 setuptools
 sqlalchemy
+langchain-text-splitters
+sentence-transformers

@@ -1,4 +1,4 @@
-
+#registers document metadata in PostgreSQL
 import re
 
 from sqlalchemy import text
