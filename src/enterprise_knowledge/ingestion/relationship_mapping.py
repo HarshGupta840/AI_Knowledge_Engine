@@ -62,3 +62,49 @@ DOCUMENT_SERVICE_MAPPING = {
         "SVC-005"
     ]
 }
+
+
+
+from collections import defaultdict
+
+from sqlalchemy import text
+
+from enterprise_knowledge.database.connection import engine
+
+
+def get_document_service_mapping() -> dict[str, list[str]]:
+    """
+    Fetch document-service relationships from PostgreSQL.
+
+    Returns:
+        Dictionary mapping each document ID to its related services.
+    """
+
+    query = text("""
+        SELECT
+            drs.document_id,
+            s.service_name
+        FROM document_related_services AS drs
+        JOIN services AS s
+            ON drs.service_id = s.service_id
+        ORDER BY drs.document_id, s.service_name
+    """)
+
+    mapping = defaultdict(list)
+
+    with engine.connect() as connection:
+        results = connection.execute(query).mappings().all()
+
+    for record in results:
+        mapping[record["document_id"]].append(
+            record["service_name"]
+        )
+
+    return dict(mapping)
+
+
+if __name__ == "__main__":
+    document_services = get_document_service_mapping()
+
+    for document_id, services in document_services.items():
+        print(f"{document_id}: {services}")

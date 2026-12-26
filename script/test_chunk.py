@@ -26,6 +26,7 @@ print(f"Total chunks generated: {len(all_chunks)}")
 # Display chunk distribution per document
 print("\nChunk distribution:")
 
+print(all_chunks[0])
 for document in documents:
 
     document_chunks = [
@@ -34,6 +35,6 @@ for document in documents:
     ]
 
     print(
-        f"{document.metadata['title']}: "
+        f"{document.metadata["title"]}: "
         f"{len(document_chunks)} chunks"
     )
