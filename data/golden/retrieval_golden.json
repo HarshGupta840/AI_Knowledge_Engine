@@ -1,0 +1,418 @@
+[
+  {
+    "id": "Q001",
+    "question": "A payment is rejected because of token validation errors. What should the Payments Team check?",
+    "category": "procedural",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q001-E01",
+        "source_document_id": "DOC-017",
+        "statement": "Inspect Payment Service logs for validation errors; check connectivity to Authentication Service; review validation response categories and timestamps; ask Platform Team to inspect Authentication Service health and configuration."
+      },
+      {
+        "evidence_id": "Q001-E02",
+        "source_document_id": "DOC-001",
+        "statement": "Payment Service troubleshooting guidance says to review authentication validation results and coordinate with the Platform Team when authentication services are implicated."
+      }
+    ]
+  },
+  {
+    "id": "Q002",
+    "question": "What precautions should be taken before retrying a failed transaction?",
+    "category": "procedural",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q002-E01",
+        "source_document_id": "DOC-017",
+        "statement": "Inspect transaction state and confirm whether the transaction already succeeded before retrying; verify database connectivity and transaction state."
+      },
+      {
+        "evidence_id": "Q002-E02",
+        "source_document_id": "DOC-001",
+        "statement": "Do not blindly retry a payment; first establish whether the original transaction completed to avoid duplicate processing."
+      }
+    ]
+  },
+  {
+    "id": "Q003",
+    "question": "How should slow payment processing be investigated?",
+    "category": "procedural",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q003-E01",
+        "source_document_id": "DOC-017",
+        "statement": "Investigate payment latency by reviewing API response-time metrics, database query latency, Authentication Service response times, resource utilization, request queues, and whether Order Management is timing out."
+      },
+      {
+        "evidence_id": "Q003-E02",
+        "source_document_id": "DOC-001",
+        "statement": "Payment Service troubleshooting guidance includes checking database and dependency response times and identifying whether the issue concerns payment processing or notification delivery."
+      }
+    ]
+  },
+  {
+    "id": "Q004",
+    "question": "What should happen if a payment succeeds but the customer gets no message?",
+    "category": "procedural",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q004-E01",
+        "source_document_id": "DOC-017",
+        "statement": "Verify the authoritative transaction outcome, check whether a payment notification event was produced, and engage the Communications Team to investigate Notification Service."
+      },
+      {
+        "evidence_id": "Q004-E02",
+        "source_document_id": "DOC-001",
+        "statement": "A notification delivery problem does not necessarily mean the payment transaction failed; verify transaction status separately from notification delivery status."
+      }
+    ]
+  },
+  {
+    "id": "Q005",
+    "question": "Which business operations can be affected when authentication tokens cannot be validated?",
+    "category": "relationship",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q005-E01",
+        "source_document_id": "DOC-003",
+        "statement": "Authentication failure can cause Payment Service requests to fail; because Order Management depends on Payment Service, order completion can also be affected."
+      }
+    ]
+  },
+  {
+    "id": "Q006",
+    "question": "Which team owns the Inventory Service, and what is its criticality?",
+    "category": "factual",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q006-E01",
+        "source_document_id": "DOC-020",
+        "statement": "Inventory Service metadata identifies the Supply Chain Team as its owning team and lists its criticality as HIGH."
+      }
+    ]
+  },
+  {
+    "id": "Q007",
+    "question": "What document access classification levels are defined by TechNova's policy?",
+    "category": "factual",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q007-E01",
+        "source_document_id": "DOC-006",
+        "statement": "The document access policy defines PUBLIC, INTERNAL, CONFIDENTIAL, and RESTRICTED access levels, with descriptions of the intended access scope for each."
+      }
+    ]
+  },
+  {
+    "id": "Q008",
+    "question": "What metadata should be maintained for every registered document?",
+    "category": "factual",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q008-E01",
+        "source_document_id": "DOC-006",
+        "statement": "Each registered document should maintain a stable identifier, title, type, storage URI, access level, version, and timestamps; related service references are maintained in the structured database."
+      }
+    ]
+  },
+  {
+    "id": "Q009",
+    "question": "Which factors determine an incident's severity?",
+    "category": "incident_analysis",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q009-E01",
+        "source_document_id": "DOC-007",
+        "statement": "Incident severity should be assessed using customer impact, business impact, scope, duration, and available workarounds; service criticality is an input but does not determine severity by itself."
+      }
+    ]
+  },
+  {
+    "id": "Q010",
+    "question": "What information should an incident record contain?",
+    "category": "incident_analysis",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q010-E01",
+        "source_document_id": "DOC-007",
+        "statement": "An incident record should include a unique identifier, summary and observed symptoms, start time and known resolution time, severity and current status, affected services, relevant teams, evidence, decisions, and follow-up actions."
+      }
+    ]
+  },
+  {
+    "id": "Q011",
+    "question": "How should the Platform Team troubleshoot rejected authentication tokens?",
+    "category": "procedural",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q011-E01",
+        "source_document_id": "DOC-013",
+        "statement": "Troubleshooting token validation includes checking token expiration and issuer/audience expectations, validating configuration and key/certificate availability through secure procedures, comparing failures across callers, and reviewing recent token issuance or validation changes."
+      }
+    ]
+  },
+  {
+    "id": "Q012",
+    "question": "What steps should be followed when inventory updates fail to synchronize?",
+    "category": "procedural",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q012-E01",
+        "source_document_id": "DOC-015",
+        "statement": "For synchronization failure, inspect the last job run and error category, compare source and destination record timestamps, identify rejected/delayed/duplicated updates, verify database connectivity and storage capacity, then use approved replay or reconciliation procedures while preserving evidence."
+      }
+    ]
+  },
+  {
+    "id": "Q013",
+    "question": "How should slow Inventory Service responses be investigated?",
+    "category": "procedural",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q013-E01",
+        "source_document_id": "DOC-015",
+        "statement": "For slow inventory responses, review API latency and request volume, inspect database query performance, check resource utilization and connection saturation, determine impact on Order Management, and coordinate with the Commerce Team."
+      }
+    ]
+  },
+  {
+    "id": "Q014",
+    "question": "What should be checked when an email notification cannot be delivered?",
+    "category": "procedural",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q014-E01",
+        "source_document_id": "DOC-005",
+        "statement": "For delivery failure, inspect provider response categories, validate recipient information using privacy practices, check message formatting and template errors, inspect failed and dead-letter records, and retry only under the approved retry policy."
+      }
+    ]
+  },
+  {
+    "id": "Q015",
+    "question": "How should a backlog of delayed customer messages be investigated?",
+    "category": "procedural",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q015-E01",
+        "source_document_id": "DOC-005",
+        "statement": "For delivery delay, inspect processing backlog, provider response times and availability, worker health and resource utilization, retry volume and backoff behavior, estimate affected message scope, and coordinate with the source service team if events are not arriving."
+      }
+    ]
+  },
+  {
+    "id": "Q016",
+    "question": "Which baseline checks help determine whether a service is healthy?",
+    "category": "procedural",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q016-E01",
+        "source_document_id": "DOC-018",
+        "statement": "Baseline service health checks include reachability/health endpoint, error rate and request latency, CPU/memory and other resources, recent application errors, database connectivity, dependency health/response times, and comparison with normal operating baseline."
+      }
+    ]
+  },
+  {
+    "id": "Q017",
+    "question": "When did the payment processing failure incident start and when was it resolved?",
+    "category": "factual",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q017-E01",
+        "source_document_id": "DOC-008",
+        "statement": "Incident INC-001 started at 2026-12-01 10:00 (UTC+05:30) and was resolved at 2026-12-01 11:30 (UTC+05:30)."
+      }
+    ]
+  },
+  {
+    "id": "Q018",
+    "question": "Has the root cause of the inventory synchronization incident been confirmed?",
+    "category": "incident_analysis",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q018-E01",
+        "source_document_id": "DOC-010",
+        "statement": "The root cause of INC-003 is explicitly recorded as not yet confirmed; suspected synchronization or database mechanisms must not be treated as established facts."
+      }
+    ]
+  },
+  {
+    "id": "Q019",
+    "question": "What is currently known about the cause of the order processing latency incident, and has its root cause been confirmed?",
+    "category": "incident_analysis",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q019-E01",
+        "source_document_id": "DOC-012",
+        "statement": "INC-005 records slow payment responses and slow inventory responses as impacts involving related services; its root cause is not yet confirmed and the record does not establish the underlying cause."
+      }
+    ]
+  },
+  {
+    "id": "Q020",
+    "question": "What follow-up actions were recorded after the delayed email notification incident?",
+    "category": "incident_analysis",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q020-E01",
+        "source_document_id": "DOC-009",
+        "statement": "Follow-up actions recorded for INC-002 are to add or review backlog and provider-latency alerts, document notification retry and dead-letter procedures, and ensure support teams can verify the underlying transaction independently."
+      }
+    ]
+  },
+  {
+    "id": "Q021",
+    "question": "Which team owns the service that validates tokens for payments?",
+    "category": "relationship",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q021-E01",
+        "source_document_id": "DOC-019",
+        "statement": "Authentication Service is responsible for validating tokens and is owned by the Platform Team."
+      },
+      {
+        "evidence_id": "Q021-E02",
+        "source_document_id": "DOC-003",
+        "statement": "The service catalog lists Authentication Service as owned by Platform Team; Payment Service depends on Authentication Service for token validation."
+      }
+    ]
+  },
+  {
+    "id": "Q022",
+    "question": "Which services does Order Management depend on, and which teams own those services?",
+    "category": "multi_hop",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q022-E01",
+        "source_document_id": "DOC-022",
+        "statement": "Order Management Service directly depends on Payment Service for transaction processing and Inventory Service for product availability information."
+      },
+      {
+        "evidence_id": "Q022-E02",
+        "source_document_id": "DOC-003",
+        "statement": "The service catalog identifies Payment Service as owned by Payments Team and Inventory Service as owned by Supply Chain Team."
+      }
+    ]
+  },
+  {
+    "id": "Q023",
+    "question": "After the Authentication Service outage, what should be examined and how should recovery be verified?",
+    "category": "multi_hop",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q023-E01",
+        "source_document_id": "DOC-011",
+        "statement": "During INC-004, Platform Team should examine Authentication Service availability, application and infrastructure logs, and recent changes; Payments Team should correlate payment failures with Authentication Service availability."
+      },
+      {
+        "evidence_id": "Q023-E02",
+        "source_document_id": "DOC-013",
+        "statement": "Recovery verification requires checking service health, performing an approved token-validation test, and having Payments Team confirm payment requests complete through the normal workflow."
+      }
+    ]
+  },
+  {
+    "id": "Q024",
+    "question": "For the open order latency incident, which teams investigate which services, and how should latency be analysed?",
+    "category": "multi_hop",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q024-E01",
+        "source_document_id": "DOC-012",
+        "statement": "For INC-005, Commerce Team identifies slow operations in the order workflow; Payments Team investigates Payment Service response times; Supply Chain Team investigates Inventory Service response times. Root cause is not yet confirmed."
+      },
+      {
+        "evidence_id": "Q024-E02",
+        "source_document_id": "DOC-016",
+        "statement": "Order processing latency analysis should review request latency, dependency response times, database performance, resource utilization, and timeout/retry patterns, identifying the slowest operation before changing timeout settings."
+      }
+    ]
+  },
+  {
+    "id": "Q025",
+    "question": "Which services were affected by the inventory synchronization incident, and how should this type of failure be handled?",
+    "category": "multi_hop",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q025-E01",
+        "source_document_id": "DOC-010",
+        "statement": "INC-003 affected Inventory Service and Order Management Service; root cause remains unconfirmed."
+      },
+      {
+        "evidence_id": "Q025-E02",
+        "source_document_id": "DOC-015",
+        "statement": "Handling synchronization failure includes inspecting job run/error category, comparing source/destination timestamps, identifying rejected/delayed/duplicated updates, verifying database connectivity and storage, following approved replay/reconciliation, and preserving evidence before manual corrections."
+      }
+    ]
+  },
+  {
+    "id": "Q026",
+    "question": "If payment-related emails are delayed, does that prove the payment failed, and what should be verified?",
+    "category": "multi_hop",
+    "answerability": "answerable",
+    "evidence": [
+      {
+        "evidence_id": "Q026-E01",
+        "source_document_id": "DOC-009",
+        "statement": "The notification-delay postmortem states that delayed customer email does not prove the underlying payment or order operation failed; transaction/business-event status must be tracked separately from notification delivery."
+      },
+      {
+        "evidence_id": "Q026-E02",
+        "source_document_id": "DOC-017",
+        "statement": "For payment notification problems, verify authoritative transaction outcome and whether a notification event was produced; do not mark a successful payment as failed solely because notification delivery failed."
+      }
+    ]
+  },
+  {
+    "id": "Q027",
+    "question": "How many days of annual leave does an employee receive?",
+    "category": "unanswerable",
+    "answerability": "unanswerable",
+    "evidence": []
+  },
+  {
+    "id": "Q028",
+    "question": "How long does a customer have to request a refund?",
+    "category": "unanswerable",
+    "answerability": "unanswerable",
+    "evidence": []
+  },
+  {
+    "id": "Q029",
+    "question": "Which cloud provider hosts TechNova's platform?",
+    "category": "unanswerable",
+    "answerability": "unanswerable",
+    "evidence": []
+  },
+  {
+    "id": "Q030",
+    "question": "What is the monthly uptime target of the Payment Service?",
+    "category": "unanswerable",
+    "answerability": "unanswerable",
+    "evidence": []
+  }
+]

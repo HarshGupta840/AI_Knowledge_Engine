@@ -3,11 +3,7 @@ from pathlib import Path
 from uuid import uuid5, NAMESPACE_URL
 
 from qdrant_client import QdrantClient
-from qdrant_client.models import (
-    Distance,
-    VectorParams,
-    PointStruct,
-)
+from qdrant_client.models import Distance, VectorParams, PointStruct
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -16,30 +12,84 @@ VECTORSTORE_PATH = PROJECT_ROOT / "data" / "vectorstore"
 
 COLLECTION_NAME = "enterprise_documents"
 
-
-client = QdrantClient(
-    path=str(VECTORSTORE_PATH)
-)
+VECTOR_SIZE = 384
 
 
-def create_collection():
+client = QdrantClient(path=str(VECTORSTORE_PATH))
 
-    if client.collection_exists(COLLECTION_NAME):
-        print("Collection already exists.")
+
+def create_collection(
+    collection_name: str = COLLECTION_NAME
+):
+    """Create a collection if it does not already exist."""
+
+    if client.collection_exists(collection_name):
+        print(f"Collection '{collection_name}' already exists.")
         return
 
     client.create_collection(
-        collection_name=COLLECTION_NAME,
+        collection_name=collection_name,
         vectors_config=VectorParams(
-            size=384,
+            size=VECTOR_SIZE,
             distance=Distance.COSINE
         )
     )
 
-    print("Collection created successfully.")
+    print(f"Collection '{collection_name}' created.")
 
 
-def store_embeddings(embedded_chunks: list[dict]):
+def get_experiment_collection_name(
+    chunk_size: int,
+    chunk_overlap: int
+) -> str:
+    """Generate a unique collection name for a chunking configuration."""
+
+    return f"experiment_{chunk_size}_{chunk_overlap}"
+
+
+def recreate_experiment_collection(
+    chunk_size: int,
+    chunk_overlap: int
+) -> str:
+    """
+    Recreate an experiment collection from scratch.
+
+    This removes old experiment data so repeated runs
+    always start with a clean collection.
+    """
+
+    if chunk_size <= 0:
+        raise ValueError("chunk_size must be greater than zero.")
+
+    if chunk_overlap < 0 or chunk_overlap >= chunk_size:
+        raise ValueError(
+            "chunk_overlap must be non-negative and smaller than chunk_size."
+        )
+
+    collection_name = get_experiment_collection_name(
+        chunk_size,
+        chunk_overlap
+    )
+
+    if client.collection_exists(collection_name):
+        client.delete_collection(collection_name)
+        print(f"Deleted existing collection: {collection_name}")
+
+    create_collection(collection_name)
+
+    return collection_name
+
+
+def store_embeddings(
+    embedded_chunks: list[dict],
+    collection_name: str = COLLECTION_NAME
+):
+    """Store chunk embeddings in the specified Qdrant collection."""
+
+    if not client.collection_exists(collection_name):
+        raise ValueError(
+            f"Collection '{collection_name}' does not exist."
+        )
 
     points = []
 
@@ -67,10 +117,10 @@ def store_embeddings(embedded_chunks: list[dict]):
         return
 
     client.upsert(
-        collection_name=COLLECTION_NAME,
+        collection_name=collection_name,
         points=points
     )
 
     print(
-        f"Successfully stored {len(points)} points in Qdrant."
+        f"Stored {len(points)} points in '{collection_name}'."
     )

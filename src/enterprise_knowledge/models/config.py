@@ -9,5 +9,9 @@ class Config(BaseSettings):
     CHUNK_OVERLAP: int=50
     TOP_K: int=5
     DATABASE_URL: str=""
+    USE_OPENROUTER_MODEL:int
+    OPENROUTER_API_KEY:str=""
+    OPENROUTER_MODEL_NAME:str=""
+    OPENROUTER_BASE_URL:str=""
 
 settings = Config()

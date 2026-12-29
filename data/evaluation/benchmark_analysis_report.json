@@ -1,0 +1,1114 @@
+{
+    "overall_comparison": {
+        "1024/150": {
+            "ContextualPrecisionMetric": {
+                "average_score": 0.8989,
+                "successful_questions": 26
+            },
+            "ContextualRecallMetric": {
+                "average_score": 0.9439,
+                "successful_questions": 26
+            }
+        },
+        "256/30": {
+            "ContextualPrecisionMetric": {
+                "average_score": 0.8132,
+                "successful_questions": 26
+            },
+            "ContextualRecallMetric": {
+                "average_score": 0.8452,
+                "successful_questions": 26
+            }
+        },
+        "500/100": {
+            "ContextualPrecisionMetric": {
+                "average_score": 0.832,
+                "successful_questions": 26
+            },
+            "ContextualRecallMetric": {
+                "average_score": 0.9432,
+                "successful_questions": 26
+            }
+        },
+        "512/100": {
+            "ContextualPrecisionMetric": {
+                "average_score": 0.8247,
+                "successful_questions": 26
+            },
+            "ContextualRecallMetric": {
+                "average_score": 0.9343,
+                "successful_questions": 26
+            }
+        },
+        "512/50": {
+            "ContextualPrecisionMetric": {
+                "average_score": 0.8299,
+                "successful_questions": 26
+            },
+            "ContextualRecallMetric": {
+                "average_score": 0.9304,
+                "successful_questions": 26
+            }
+        },
+        "768/100": {
+            "ContextualPrecisionMetric": {
+                "average_score": 0.9147,
+                "successful_questions": 26
+            },
+            "ContextualRecallMetric": {
+                "average_score": 0.9487,
+                "successful_questions": 26
+            }
+        }
+    },
+    "category_comparison": {
+        "1024/150": {
+            "factual": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.875,
+                    "successful_questions": 4
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 0.7188,
+                    "successful_questions": 4
+                }
+            },
+            "incident_analysis": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.95,
+                    "successful_questions": 5
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 0.9333,
+                    "successful_questions": 5
+                }
+            },
+            "multi_hop": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.9833,
+                    "successful_questions": 5
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 1.0,
+                    "successful_questions": 5
+                }
+            },
+            "procedural": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.8504,
+                    "successful_questions": 10
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 1.0,
+                    "successful_questions": 10
+                }
+            },
+            "relationship": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.85,
+                    "successful_questions": 2
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 1.0,
+                    "successful_questions": 2
+                }
+            }
+        },
+        "256/30": {
+            "factual": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.7917,
+                    "successful_questions": 4
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 0.725,
+                    "successful_questions": 4
+                }
+            },
+            "incident_analysis": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.85,
+                    "successful_questions": 5
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 0.7667,
+                    "successful_questions": 5
+                }
+            },
+            "multi_hop": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.7342,
+                    "successful_questions": 5
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 0.9,
+                    "successful_questions": 5
+                }
+            },
+            "procedural": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.8439,
+                    "successful_questions": 10
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 0.8743,
+                    "successful_questions": 10
+                }
+            },
+            "relationship": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.8083,
+                    "successful_questions": 2
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 1.0,
+                    "successful_questions": 2
+                }
+            }
+        },
+        "500/100": {
+            "factual": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.9583,
+                    "successful_questions": 4
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 0.75,
+                    "successful_questions": 4
+                }
+            },
+            "incident_analysis": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.85,
+                    "successful_questions": 5
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 0.9333,
+                    "successful_questions": 5
+                }
+            },
+            "multi_hop": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.9108,
+                    "successful_questions": 5
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 0.9714,
+                    "successful_questions": 5
+                }
+            },
+            "procedural": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.7301,
+                    "successful_questions": 10
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 1.0,
+                    "successful_questions": 10
+                }
+            },
+            "relationship": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.8465,
+                    "successful_questions": 2
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 1.0,
+                    "successful_questions": 2
+                }
+            }
+        },
+        "512/100": {
+            "factual": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.9583,
+                    "successful_questions": 4
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 0.75,
+                    "successful_questions": 4
+                }
+            },
+            "incident_analysis": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.85,
+                    "successful_questions": 5
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 0.9333,
+                    "successful_questions": 5
+                }
+            },
+            "multi_hop": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.9275,
+                    "successful_questions": 5
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 0.925,
+                    "successful_questions": 5
+                }
+            },
+            "procedural": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.7135,
+                    "successful_questions": 10
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 1.0,
+                    "successful_questions": 10
+                }
+            },
+            "relationship": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.7937,
+                    "successful_questions": 2
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 1.0,
+                    "successful_questions": 2
+                }
+            }
+        },
+        "512/50": {
+            "factual": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.9583,
+                    "successful_questions": 4
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 0.75,
+                    "successful_questions": 4
+                }
+            },
+            "incident_analysis": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.85,
+                    "successful_questions": 5
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 0.8667,
+                    "successful_questions": 5
+                }
+            },
+            "multi_hop": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.89,
+                    "successful_questions": 5
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 0.9714,
+                    "successful_questions": 5
+                }
+            },
+            "procedural": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.7343,
+                    "successful_questions": 10
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 1.0,
+                    "successful_questions": 10
+                }
+            },
+            "relationship": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.85,
+                    "successful_questions": 2
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 1.0,
+                    "successful_questions": 2
+                }
+            }
+        },
+        "768/100": {
+            "factual": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 1.0,
+                    "successful_questions": 4
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 0.875,
+                    "successful_questions": 4
+                }
+            },
+            "incident_analysis": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.9011,
+                    "successful_questions": 5
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 0.9333,
+                    "successful_questions": 5
+                }
+            },
+            "multi_hop": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.88,
+                    "successful_questions": 5
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 1.0,
+                    "successful_questions": 5
+                }
+            },
+            "procedural": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.9289,
+                    "successful_questions": 10
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 0.95,
+                    "successful_questions": 10
+                }
+            },
+            "relationship": {
+                "ContextualPrecisionMetric": {
+                    "average_score": 0.7937,
+                    "successful_questions": 2
+                },
+                "ContextualRecallMetric": {
+                    "average_score": 1.0,
+                    "successful_questions": 2
+                }
+            }
+        }
+    },
+    "question_comparison": {
+        "Q001": {
+            "500/100": {
+                "ContextualPrecisionMetric": 0.6389,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 0.6389,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 0.6389,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            }
+        },
+        "Q002": {
+            "500/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 0.95,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 0.8667,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            }
+        },
+        "Q003": {
+            "500/100": {
+                "ContextualPrecisionMetric": 0.5333,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.8
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 0.5333,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 0.5,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 0.9167,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 0.45,
+                "ContextualRecallMetric": 1.0
+            }
+        },
+        "Q004": {
+            "500/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 0.3333,
+                "ContextualRecallMetric": 1.0
+            }
+        },
+        "Q005": {
+            "500/100": {
+                "ContextualPrecisionMetric": 0.8056,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 0.8667,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 0.7,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 0.7,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 0.8875,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            }
+        },
+        "Q006": {
+            "500/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 0.5,
+                "ContextualRecallMetric": 0.5
+            }
+        },
+        "Q007": {
+            "500/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.5
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 0.9167,
+                "ContextualRecallMetric": 0.5
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.5
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.5
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualRecallMetric": 0.375,
+                "ContextualPrecisionMetric": 1.0
+            }
+        },
+        "Q008": {
+            "500/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.5
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.4
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.5
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.5
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.5
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            }
+        },
+        "Q009": {
+            "500/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 0.9167,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            }
+        },
+        "Q010": {
+            "500/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.6667
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 0.75,
+                "ContextualRecallMetric": 1.0
+            }
+        },
+        "Q011": {
+            "500/100": {
+                "ContextualPrecisionMetric": 0.3333,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 0.5889,
+                "ContextualRecallMetric": 0.8
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 0.3333,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 0.3333,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            }
+        },
+        "Q012": {
+            "500/100": {
+                "ContextualPrecisionMetric": 0.6792,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 0.7,
+                "ContextualRecallMetric": 0.7143
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 0.6792,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 0.6792,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 0.8056,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 0.9167,
+                "ContextualRecallMetric": 1.0
+            }
+        },
+        "Q013": {
+            "500/100": {
+                "ContextualPrecisionMetric": 0.8333,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 0.8333,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 0.8333,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 0.7,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 0.8875,
+                "ContextualRecallMetric": 1.0
+            }
+        },
+        "Q014": {
+            "500/100": {
+                "ContextualPrecisionMetric": 0.3667,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 0.2,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 0.325,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 0.3667,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 0.9167,
+                "ContextualRecallMetric": 1.0
+            }
+        },
+        "Q015": {
+            "500/100": {
+                "ContextualPrecisionMetric": 0.9167,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 0.9167,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 0.8667,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            }
+        },
+        "Q016": {
+            "500/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.4286
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.5
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            }
+        },
+        "Q017": {
+            "500/100": {
+                "ContextualPrecisionMetric": 0.8333,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 0.25,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 0.8333,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 0.8333,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            }
+        },
+        "Q018": {
+            "500/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.6667
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.6667
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.6667
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.6667
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 0.8333,
+                "ContextualRecallMetric": 0.6667
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.6667
+            }
+        },
+        "Q019": {
+            "500/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.5
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.6667
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 0.7556,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            }
+        },
+        "Q020": {
+            "500/100": {
+                "ContextualPrecisionMetric": 0.25,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 0.25,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 0.25,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 0.25,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            }
+        },
+        "Q021": {
+            "500/100": {
+                "ContextualPrecisionMetric": 0.8875,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 0.75,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 0.8875,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 0.7,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualRecallMetric": 1.0,
+                "ContextualPrecisionMetric": 0.7
+            }
+        },
+        "Q022": {
+            "500/100": {
+                "ContextualPrecisionMetric": 0.8042,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 0.3667,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 0.7,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 0.8875,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 0.7,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 0.9167,
+                "ContextualRecallMetric": 1.0
+            }
+        },
+        "Q023": {
+            "500/100": {
+                "ContextualPrecisionMetric": 0.75,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 0.8875,
+                "ContextualRecallMetric": 0.5
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 0.75,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 0.75,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 0.9167,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            }
+        },
+        "Q024": {
+            "500/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.8571
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 0.4167,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.8571
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 0.625
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 0.8667,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            }
+        },
+        "Q025": {
+            "500/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 0.9167,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            }
+        },
+        "Q026": {
+            "500/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "256/30": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/50": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "512/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "768/100": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            },
+            "1024/150": {
+                "ContextualPrecisionMetric": 1.0,
+                "ContextualRecallMetric": 1.0
+            }
+        }
+    },
+    "best_configurations_by_category": {
+        "factual": {
+            "ContextualPrecisionMetric": {
+                "configuration": "768/100",
+                "average_score": 1.0
+            },
+            "ContextualRecallMetric": {
+                "configuration": "768/100",
+                "average_score": 0.875
+            }
+        },
+        "incident_analysis": {
+            "ContextualPrecisionMetric": {
+                "configuration": "1024/150",
+                "average_score": 0.95
+            },
+            "ContextualRecallMetric": {
+                "configuration": "1024/150",
+                "average_score": 0.9333
+            }
+        },
+        "multi_hop": {
+            "ContextualPrecisionMetric": {
+                "configuration": "1024/150",
+                "average_score": 0.9833
+            },
+            "ContextualRecallMetric": {
+                "configuration": "1024/150",
+                "average_score": 1.0
+            }
+        },
+        "procedural": {
+            "ContextualPrecisionMetric": {
+                "configuration": "768/100",
+                "average_score": 0.9289
+            },
+            "ContextualRecallMetric": {
+                "configuration": "1024/150",
+                "average_score": 1.0
+            }
+        },
+        "relationship": {
+            "ContextualPrecisionMetric": {
+                "configuration": "1024/150",
+                "average_score": 0.85
+            },
+            "ContextualRecallMetric": {
+                "configuration": "1024/150",
+                "average_score": 1.0
+            }
+        }
+    },
+    "execution_summary": {
+        "total_records": 312,
+        "successful_evaluations": 312,
+        "failed_evaluations": 0,
+        "failure_details": []
+    }
+}

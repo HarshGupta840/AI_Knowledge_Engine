@@ -1,0 +1,282 @@
+[
+    {
+        "question_id": "Q001",
+        "category": "procedural",
+        "chunk_size": 500,
+        "chunk_overlap": 100,
+        "collection_name": "experiment_500_100",
+        "retrieved_chunk_ids": [
+            "DOC-019-CHUNK-005",
+            "DOC-008-CHUNK-003",
+            "DOC-008-CHUNK-002",
+            "DOC-017-CHUNK-003",
+            "DOC-013-CHUNK-003"
+        ],
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 0.6388888888888888,
+                "success": false,
+                "reason": "The score is 0.64 because while there are relevant nodes that provide specific actions and insights for the Payments Team regarding token validation errors, there are also irrelevant nodes that do not offer actionable guidance. For instance, the first node ranks lower as it states, \"While it discusses token validation failures, it does not provide specific actions for the Payments Team to take,\" indicating a lack of relevance. In contrast, the relevant nodes, such as the fourth node, which states, \"It directly lists the actions the Payments Team should take, matching the expected output precisely,\" contribute positively to the score. However, the presence of multiple irrelevant nodes affects the overall ranking, preventing a higher score."
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "success": true,
+                "reason": "The score is 1.00 because all elements in the expected output are fully supported by the corresponding nodes in the retrieval context, demonstrating a perfect alignment with the provided information."
+            }
+        },
+        "execution_time_seconds": 14.96,
+        "status": "success"
+    },
+    {
+        "question_id": "Q007",
+        "category": "factual",
+        "chunk_size": 500,
+        "chunk_overlap": 100,
+        "collection_name": "experiment_500_100",
+        "retrieved_chunk_ids": [
+            "DOC-006-CHUNK-001",
+            "DOC-006-CHUNK-003",
+            "DOC-002-CHUNK-001",
+            "DOC-006-CHUNK-004",
+            "DOC-007-CHUNK-001"
+        ],
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 1.0,
+                "success": true,
+                "reason": "The score is 1.00 because the first node provides a clear and direct answer to the question regarding access classification levels, while the subsequent nodes rank lower as they do not address the specific access levels defined by TechNova's policy. The second node discusses access principles but lacks the necessary details, the third node is focused on the internal knowledge base, the fourth node addresses retrieval requirements, and the fifth node pertains to incident management, all of which are irrelevant to the question."
+            },
+            "ContextualRecallMetric": {
+                "score": 0.5,
+                "success": false,
+                "reason": "The score is 0.50 because while the sentence about access levels aligns with the information in node 2 of the retrieval context, it lacks a direct connection to specific content, leading to a partial match."
+            }
+        },
+        "execution_time_seconds": 17.23,
+        "status": "success"
+    },
+    {
+        "question_id": "Q014",
+        "category": "procedural",
+        "chunk_size": 500,
+        "chunk_overlap": 100,
+        "collection_name": "experiment_500_100",
+        "retrieved_chunk_ids": [
+            "DOC-021-CHUNK-005",
+            "DOC-017-CHUNK-006",
+            "DOC-021-CHUNK-006",
+            "DOC-009-CHUNK-002",
+            "DOC-005-CHUNK-003"
+        ],
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 0.3666666666666667,
+                "success": false,
+                "reason": "The score is 0.37 because while there are relevant nodes that provide specific steps for checking email notification delivery failures, they are ranked lower than several irrelevant nodes. For instance, the first node discusses general issues like 'Invalid recipient details' but lacks actionable steps, which is why it is ranked higher despite being less relevant. Additionally, the second node focuses on payment notifications, making it irrelevant to the query. The relevant nodes, such as the third and fifth, do provide useful information, but their lower ranking affects the overall score."
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "success": true,
+                "reason": "The score is 1.00 because all elements in the expected output are fully supported by the information in node 1 of the retrieval context, demonstrating a perfect alignment."
+            }
+        },
+        "execution_time_seconds": 15.56,
+        "status": "success"
+    },
+    {
+        "question_id": "Q023",
+        "category": "multi_hop",
+        "chunk_size": 500,
+        "chunk_overlap": 100,
+        "collection_name": "experiment_500_100",
+        "retrieved_chunk_ids": [
+            "DOC-011-CHUNK-003",
+            "DOC-011-CHUNK-002",
+            "DOC-017-CHUNK-003",
+            "DOC-013-CHUNK-002",
+            "DOC-011-CHUNK-001"
+        ],
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 0.75,
+                "success": true,
+                "reason": "The score is 0.75 because while the relevant nodes are ranked higher, there are still three irrelevant nodes that dilute the overall precision. The first node provides a clear directive on what to examine, stating that 'The Platform Team should examine Authentication Service availability, application and infrastructure logs, and recent changes.' However, the second node, ranked second, lacks specific guidance, merely mentioning the outage's impact. Similarly, the third node focuses on unrelated payment issues, and the fifth node offers only metadata without actionable insights. The fourth node effectively addresses recovery verification, stating the need to 'check Authentication Service health' and 'confirm recovery with an approved test request.' Thus, the presence of multiple irrelevant nodes affects the score, keeping it from being higher."
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "success": true,
+                "reason": "The score is 1.00 because all sentences in the expected output are directly supported by the relevant nodes in the retrieval context, demonstrating a perfect alignment of information."
+            }
+        },
+        "execution_time_seconds": 15.86,
+        "status": "success"
+    },
+    {
+        "question_id": "Q024",
+        "category": "multi_hop",
+        "chunk_size": 500,
+        "chunk_overlap": 100,
+        "collection_name": "experiment_500_100",
+        "retrieved_chunk_ids": [
+            "DOC-012-CHUNK-002",
+            "DOC-012-CHUNK-001",
+            "DOC-012-CHUNK-005",
+            "DOC-005-CHUNK-002",
+            "DOC-017-CHUNK-005"
+        ],
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 1.0,
+                "success": true,
+                "reason": "The score is 1.00 because all relevant nodes are ranked higher than the irrelevant nodes. The first three nodes provide direct answers about the teams investigating services and how to analyze latency, such as 'Commerce Team identifies slow operations in the order workflow' (1st node), 'Payments Team investigates Payment Service response times' (2nd node), and relevant analysis steps like 'Measure Order Management request latency' (3rd node). The irrelevant nodes, which focus on unrelated topics like delivery delays (4th node) and general payment latency without context (5th node), are ranked lower, ensuring a perfect score."
+            },
+            "ContextualRecallMetric": {
+                "score": 0.625,
+                "success": false,
+                "reason": "The score is 0.62 because while several aspects of the expected output, such as the Commerce, Payments, and Supply Chain Teams' investigations, are well-supported by node 2, there are gaps in the retrieval context regarding the confirmation of the root cause and specific timeout settings, which detracts from the overall alignment."
+            }
+        },
+        "execution_time_seconds": 18.01,
+        "status": "success"
+    },
+    {
+        "question_id": "Q001",
+        "category": "procedural",
+        "chunk_size": 256,
+        "chunk_overlap": 30,
+        "collection_name": "experiment_256_30",
+        "retrieved_chunk_ids": [
+            "DOC-008-CHUNK-008",
+            "DOC-008-CHUNK-006",
+            "DOC-001-CHUNK-013",
+            "DOC-013-CHUNK-010",
+            "DOC-003-CHUNK-013"
+        ],
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 1.0,
+                "success": true,
+                "reason": "The score is 1.00 because all relevant nodes are ranked higher than the irrelevant nodes. The first three nodes provide direct insights into what the Payments Team should check regarding token validation errors, such as inspecting transaction failures and Payment Service logs. In contrast, the fourth node ranks lower as it lacks specific guidance on token validation errors, stating, \"it does not provide specific guidance on what the Payments Team should check regarding token validation errors.\" Similarly, the fifth node is less relevant as it focuses on system architecture without actionable steps, reinforcing its lower rank."
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "success": true,
+                "reason": "The score is 1.00 because every aspect of the expected output is fully supported by the relevant nodes in the retrieval context, demonstrating a perfect alignment with the guidance provided."
+            }
+        },
+        "execution_time_seconds": 12.51,
+        "status": "success"
+    },
+    {
+        "question_id": "Q007",
+        "category": "factual",
+        "chunk_size": 256,
+        "chunk_overlap": 30,
+        "collection_name": "experiment_256_30",
+        "retrieved_chunk_ids": [
+            "DOC-006-CHUNK-001",
+            "DOC-006-CHUNK-002",
+            "DOC-004-CHUNK-012",
+            "DOC-006-CHUNK-005",
+            "DOC-007-CHUNK-002"
+        ],
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 0.9166666666666666,
+                "success": true,
+                "reason": "The score is 0.92 because the relevant nodes are well-ranked, with the first two nodes providing direct answers about TechNova's document access classification levels. However, the presence of two irrelevant nodes ranked lower affects the score slightly, as they discuss unrelated topics, such as the purpose of documentation and incident management, which do not contribute to the main query."
+            },
+            "ContextualRecallMetric": {
+                "score": 0.5,
+                "success": false,
+                "reason": "The score is 0.50 because while the sentence about access levels can be attributed to the 2nd node in retrieval context, it also refers to definitions that are not explicitly provided, leading to a partial match."
+            }
+        },
+        "execution_time_seconds": 12.6,
+        "status": "success"
+    },
+    {
+        "question_id": "Q014",
+        "category": "procedural",
+        "chunk_size": 256,
+        "chunk_overlap": 30,
+        "collection_name": "experiment_256_30",
+        "retrieved_chunk_ids": [
+            "DOC-021-CHUNK-011",
+            "DOC-009-CHUNK-005",
+            "DOC-017-CHUNK-012",
+            "DOC-017-CHUNK-013",
+            "DOC-005-CHUNK-006"
+        ],
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 0.2,
+                "success": false,
+                "reason": "The score is 0.20 because while the relevant node (fifth node) provides specific checks for email notification delivery failure, the preceding four nodes are irrelevant as they do not address the necessary checks. The first node mentions potential issues but lacks actionable checks, the second focuses on delays, the third discusses transaction outcomes, and the fourth advises against marking payments as failed without listing checks. This arrangement results in a low score, as the relevant information is not prioritized over the irrelevant nodes."
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "success": true,
+                "reason": "The score is 1.00 because all elements in the expected output are directly supported by the information in the first node of the retrieval context, demonstrating a perfect alignment."
+            }
+        },
+        "execution_time_seconds": 12.0,
+        "status": "success"
+    },
+    {
+        "question_id": "Q023",
+        "category": "multi_hop",
+        "chunk_size": 256,
+        "chunk_overlap": 30,
+        "collection_name": "experiment_256_30",
+        "retrieved_chunk_ids": [
+            "DOC-017-CHUNK-006",
+            "DOC-011-CHUNK-001",
+            "DOC-011-CHUNK-007",
+            "DOC-019-CHUNK-010",
+            "DOC-011-CHUNK-006"
+        ],
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 0.8875,
+                "success": true,
+                "reason": "The score is 0.89 because the relevant nodes are well-ranked, with the first two nodes providing direct instructions and context for examining the Authentication Service after the outage. However, the presence of an irrelevant node in the third position, which states that 'further details should not be inferred,' detracts from the overall precision, as it does not contribute actionable information for recovery."
+            },
+            "ContextualRecallMetric": {
+                "score": 0.5,
+                "success": false,
+                "reason": "The score is 0.50 because while the first sentence in the expected output aligns well with the first node in retrieval context regarding the Platform and Payments Teams' responsibilities, there is a lack of relevant information for the second part about recovery verification, which affects the overall contextual recall."
+            }
+        },
+        "execution_time_seconds": 12.84,
+        "status": "success"
+    },
+    {
+        "question_id": "Q024",
+        "category": "multi_hop",
+        "chunk_size": 256,
+        "chunk_overlap": 30,
+        "collection_name": "experiment_256_30",
+        "retrieved_chunk_ids": [
+            "DOC-012-CHUNK-010",
+            "DOC-012-CHUNK-001",
+            "DOC-016-CHUNK-008",
+            "DOC-012-CHUNK-004",
+            "DOC-001-CHUNK-014"
+        ],
+        "metrics": {
+            "ContextualPrecisionMetric": {
+                "score": 0.41666666666666663,
+                "success": false,
+                "reason": "The score is 0.42 because the relevant nodes are not consistently ranked higher than the irrelevant nodes. Specifically, the first two nodes are irrelevant, stating that they do not provide specific information about team investigations or latency analysis, which lowers the score. In contrast, the third and fourth nodes are relevant, detailing steps for analyzing latency and identifying involved teams, but they are preceded by irrelevant nodes. This arrangement affects the overall contextual precision."
+            },
+            "ContextualRecallMetric": {
+                "score": 1.0,
+                "success": true,
+                "reason": "The score is 1.00 because all sentences in the expected output are directly supported by the relevant nodes in the retrieval context, specifically node 1 and node 4, which provide clear connections to the identified issues and analysis needed."
+            }
+        },
+        "execution_time_seconds": 12.21,
+        "status": "success"
+    }
+]

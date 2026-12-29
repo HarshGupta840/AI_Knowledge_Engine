@@ -10,25 +10,60 @@ from enterprise_knowledge.ingestion.relationship_mapping import (
 )
 
 
-text_splitter = RecursiveCharacterTextSplitter(
-    chunk_size=settings.CHUNK_SIZE,
-    chunk_overlap=settings.CHUNK_OVERLAP,
-    separators=["\n\n", "\n", " ", ""]
-)
+def create_text_splitter(
+    chunk_size: int,
+    chunk_overlap: int
+) -> RecursiveCharacterTextSplitter:
+    """
+    Create a text splitter using the requested chunk configuration.
+    """
+
+    if chunk_size <= 0:
+        raise ValueError("chunk_size must be greater than zero.")
+
+    if chunk_overlap < 0:
+        raise ValueError("chunk_overlap cannot be negative.")
+
+    if chunk_overlap >= chunk_size:
+        raise ValueError(
+            "chunk_overlap must be smaller than chunk_size."
+        )
+
+    return RecursiveCharacterTextSplitter(
+        chunk_size=chunk_size,
+        chunk_overlap=chunk_overlap,
+        separators=["\n\n", "\n", " ", ""]
+    )
 
 
 def chunk_document(
     document: Document,
-    document_service_mapping: dict[str, list[str]]
+    chunk_size: int | None = None,
+    chunk_overlap: int | None = None
 ) -> list[Chunk]:
+    """
+    Split one document into chunks.
+
+    If chunk configuration is not provided, use production defaults.
+    """
+
+    effective_chunk_size = (
+        settings.CHUNK_SIZE if chunk_size is None else chunk_size
+    )
+
+    effective_chunk_overlap = (
+        settings.CHUNK_OVERLAP
+        if chunk_overlap is None
+        else chunk_overlap
+    )
+
+    text_splitter = create_text_splitter(
+        chunk_size=effective_chunk_size,
+        chunk_overlap=effective_chunk_overlap
+    )
 
     text_chunks = text_splitter.split_text(document.content)
 
-    # Get services associated with this document
-    related_services = document_service_mapping.get(
-        document.document_id,
-        []
-    )
 
     chunks = []
 
@@ -40,9 +75,8 @@ def chunk_document(
             content=text_content,
             metadata={
                 **document.metadata,
-                "related_services": related_services,
-                "chunk_index": index,
-                "total_chunks": len(text_chunks)
+                "chunk_size": effective_chunk_size,
+                "chunk_overlap": effective_chunk_overlap
             }
         )
 
@@ -51,20 +85,27 @@ def chunk_document(
     return chunks
 
 
-def chunk_all_documents(documents: list[Document]) -> list[Chunk]:
+def chunk_all_documents(
+    documents: list[Document],
+    chunk_size: int | None = None,
+    chunk_overlap: int | None = None
+) -> list[Chunk]:
+    """
+    Chunk all documents using one consistent configuration.
+    """
 
-    # Fetch relationships once for all documents
     document_service_mapping = get_document_service_mapping()
 
-    all_chunk = []
+    all_chunks = []
 
     for document in documents:
 
         document_chunks = chunk_document(
-            document,
-            document_service_mapping
+            document=document,
+            chunk_size=chunk_size,
+            chunk_overlap=chunk_overlap
         )
 
-        all_chunk.extend(document_chunks)
+        all_chunks.extend(document_chunks)
 
-    return all_chunk
+    return all_chunks
