@@ -11,7 +11,7 @@ from enterprise_knowledge.retrieval.vector_Search import (
 )
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 GOLDEN_DATASET_PATH = (
     PROJECT_ROOT / "data" / "golden" / "retrieval_golden.json"

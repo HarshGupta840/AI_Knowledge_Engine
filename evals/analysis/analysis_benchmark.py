@@ -5,7 +5,7 @@ from collections import defaultdict
 from statistics import mean
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 RESULTS_PATH = (
     PROJECT_ROOT

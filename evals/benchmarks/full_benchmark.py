@@ -43,7 +43,7 @@ from enterprise_knowledge.vectorStore.qdrant_client import client
 # 3. Project configuration
 # --------------------------------------------------
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 DATASET_PATH = (
     PROJECT_ROOT

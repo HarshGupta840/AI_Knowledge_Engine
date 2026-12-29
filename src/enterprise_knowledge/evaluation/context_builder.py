@@ -1,4 +1,4 @@
-# build the testcase for the deepeval
+# build the testcase and the eval for the deepeval
 
 from typing import Any
 from deepeval.test_case import LLMTestCase

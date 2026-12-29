@@ -40,7 +40,7 @@ def main():
     import json
     from pathlib import Path
 
-    project_root = Path(__file__).resolve().parents[1]
+    project_root = Path(__file__).resolve().parents[2]
 
     dataset_path = (
         project_root

@@ -4,7 +4,7 @@ from pathlib import Path
 from collections import Counter, defaultdict
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 RESULTS_PATH = (
     PROJECT_ROOT

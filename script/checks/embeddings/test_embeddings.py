@@ -30,7 +30,7 @@ print("Embedding data type:", type(embedding))
 
 #saving the genrated chunks in the josn file so that test cases can be genrated
 
-PROJECT_PATH=Path(__file__).resolve().parents[1]
+PROJECT_PATH=Path(__file__).resolve().parents[3]
 
 filepath=PROJECT_PATH/"data"/"evaluation"/"chunk_document.json"
 print(type(chunks))

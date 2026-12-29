@@ -1,8 +1,32 @@
+
+# Environment variables and secrets
 .env
+.env.*
+
+# Python virtual environment
 venv/
+.venv/
+
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Testing and coverage
 .pytest_cache/
+.coverage
+htmlcov/
+
+# Build and distribution artifacts
 *.egg-info/
-# Local Qdrant vector database
+.dist/
+dist/
+build/
+
+# Local vector database
 data/vectorstore/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
