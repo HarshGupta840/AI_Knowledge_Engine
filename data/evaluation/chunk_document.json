@@ -1,0 +1,2474 @@
+[
+    {
+        "chunk_id": "DOC-001-CHUNK-001",
+        "document_id": "DOC-001",
+        "content": "# Payment Service\n\n## 1. Service Overview\nThe Payment Service processes customer payments during order placement. It validates transaction requests, coordinates authentication validation, records transaction outcomes, and returns payment results to calling services.\n\n- Service ID: `SVC-001`\n- Owning team: Payments Team (`TEAM-001`)\n- Status: ACTIVE\n- Criticality: CRITICAL",
+        "metadata": {
+            "title": "Payment Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/payment_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Payment Service"
+            ],
+            "chunk_index": 0,
+            "total_chunks": 11
+        }
+    },
+    {
+        "chunk_id": "DOC-001-CHUNK-002",
+        "document_id": "DOC-001",
+        "content": "## 2. Responsibilities\n- Accept payment requests from the Order Management Service.\n- Validate transaction details and request integrity.\n- Request token validation from the Authentication Service.\n- Process transactions and record their outcomes.\n- Return payment success or failure responses.\n- Publish payment-related events for notification delivery.\n- Expose payment status for operational investigation.",
+        "metadata": {
+            "title": "Payment Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/payment_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Payment Service"
+            ],
+            "chunk_index": 1,
+            "total_chunks": 11
+        }
+    },
+    {
+        "chunk_id": "DOC-001-CHUNK-003",
+        "document_id": "DOC-001",
+        "content": "## 3. Direct Dependencies\n### Authentication Service (`SVC-002`)\nPayment processing relies on the Authentication Service to validate authentication tokens and related credentials. If validation is unavailable or unsuccessful, a payment request may be rejected.",
+        "metadata": {
+            "title": "Payment Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/payment_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Payment Service"
+            ],
+            "chunk_index": 2,
+            "total_chunks": 11
+        }
+    },
+    {
+        "chunk_id": "DOC-001-CHUNK-004",
+        "document_id": "DOC-001",
+        "content": "### Notification Service (`SVC-003`)\nThe Payment Service sends payment-related notification events to the Notification Service. Notification delivery problems can delay customer communication; they do not necessarily mean that the payment transaction itself failed.",
+        "metadata": {
+            "title": "Payment Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/payment_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Payment Service"
+            ],
+            "chunk_index": 3,
+            "total_chunks": 11
+        }
+    },
+    {
+        "chunk_id": "DOC-001-CHUNK-005",
+        "document_id": "DOC-001",
+        "content": "## 4. Dependent Services\n### Order Management Service (`SVC-004`)\nThe Order Management Service depends on the Payment Service to process the payment associated with an order. It uses the payment result when progressing the order lifecycle.",
+        "metadata": {
+            "title": "Payment Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/payment_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Payment Service"
+            ],
+            "chunk_index": 4,
+            "total_chunks": 11
+        }
+    },
+    {
+        "chunk_id": "DOC-001-CHUNK-006",
+        "document_id": "DOC-001",
+        "content": "## 5. Typical Processing Flow\n1. The Order Management Service submits a payment request.\n2. The Payment Service validates request fields.\n3. The Payment Service asks the Authentication Service to validate the required token.\n4. The Payment Service processes the transaction.\n5. The transaction result is recorded and returned to the caller.\n6. A payment event may be sent to the Notification Service.",
+        "metadata": {
+            "title": "Payment Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/payment_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Payment Service"
+            ],
+            "chunk_index": 5,
+            "total_chunks": 11
+        }
+    },
+    {
+        "chunk_id": "DOC-001-CHUNK-007",
+        "document_id": "DOC-001",
+        "content": "## 6. Known Failure Scenarios\n### Authentication validation failure\nPossible symptoms include rejected payment requests and token-validation errors. Investigate the Payment Service logs and the Authentication Service health and validation configuration.\n\n### Payment processing latency\nSlow processing can increase order completion time and may cause callers to time out. Investigate API latency, database performance, dependency response times, and retry patterns.",
+        "metadata": {
+            "title": "Payment Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/payment_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Payment Service"
+            ],
+            "chunk_index": 6,
+            "total_chunks": 11
+        }
+    },
+    {
+        "chunk_id": "DOC-001-CHUNK-008",
+        "document_id": "DOC-001",
+        "content": "### Notification delay\nA successfully processed payment may not be communicated to the customer promptly if notification delivery is delayed. Verify transaction status separately from notification delivery status.",
+        "metadata": {
+            "title": "Payment Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/payment_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Payment Service"
+            ],
+            "chunk_index": 7,
+            "total_chunks": 11
+        }
+    },
+    {
+        "chunk_id": "DOC-001-CHUNK-009",
+        "document_id": "DOC-001",
+        "content": "## 7. Troubleshooting Guidance\n1. Identify affected transactions and the time window.\n2. Check Payment Service health and application logs.\n3. Inspect transaction state before attempting any retry.\n4. Review authentication validation results.\n5. Check database and dependency response times.\n6. Determine whether the issue affects payment processing or only notification delivery.\n7. Coordinate with the Platform Team or Communications Team when their services are implicated.",
+        "metadata": {
+            "title": "Payment Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/payment_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Payment Service"
+            ],
+            "chunk_index": 8,
+            "total_chunks": 11
+        }
+    },
+    {
+        "chunk_id": "DOC-001-CHUNK-010",
+        "document_id": "DOC-001",
+        "content": "Do not blindly retry a payment. First establish whether the original transaction completed, to avoid duplicate processing.\n\n## 8. Ownership and Escalation\nThe Payments Team owns payment processing reliability and investigation. Coordinate with the Platform Team for authentication failures and the Communications Team for notification delivery problems.",
+        "metadata": {
+            "title": "Payment Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/payment_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Payment Service"
+            ],
+            "chunk_index": 9,
+            "total_chunks": 11
+        }
+    },
+    {
+        "chunk_id": "DOC-001-CHUNK-011",
+        "document_id": "DOC-001",
+        "content": "## 9. Related Documents\n- `architecture/system_architecture.md`\n- `runbooks/payment/payment_failure_runbook.md`\n- `runbooks/common/incident_response_runbook.md`\n- `postmortems/INC-001_payment_processing_failure.md`",
+        "metadata": {
+            "title": "Payment Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/payment_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Payment Service"
+            ],
+            "chunk_index": 10,
+            "total_chunks": 11
+        }
+    },
+    {
+        "chunk_id": "DOC-002-CHUNK-001",
+        "document_id": "DOC-002",
+        "content": "# TechNova Internal Knowledge Base\n\nThis is a fictional company documentation corpus for the Enterprise Knowledge Intelligence Engine (RAG) project.",
+        "metadata": {
+            "title": "TechNova Internal Knowledge Base",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/README.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 0,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-002-CHUNK-002",
+        "document_id": "DOC-002",
+        "content": "## Contents\n- `company/`: company and organization context\n- `service_docs/`: individual service responsibilities and dependencies\n- `architecture/`: system topology and dependency direction\n- `runbooks/common/`: procedures shared across services\n- `runbooks/<service>/`: service-specific operational procedures\n- `postmortems/`: historical incident records\n- `policies/`: internal policy examples",
+        "metadata": {
+            "title": "TechNova Internal Knowledge Base",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/README.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 1,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-002-CHUNK-003",
+        "document_id": "DOC-002",
+        "content": "## Important data conventions\n- All services, teams, users, and incidents are synthetic.\n- Service IDs and team ownership match the project's PostgreSQL seed data.\n- Service dependency direction is written as `A depends on B`.\n- The initial service dependency records are:\n  - Order Management Service depends on Payment Service.\n  - Order Management Service depends on Inventory Service.\n  - Payment Service depends on Authentication Service.\n  - Payment Service depends on Notification Service.",
+        "metadata": {
+            "title": "TechNova Internal Knowledge Base",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/README.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 2,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-002-CHUNK-004",
+        "document_id": "DOC-002",
+        "content": "- Payment Service depends on Notification Service.\n- A service receiving a request does not automatically mean it is a recorded dependency. For example, Notification Service receives events from Payment Service.\n- Incident IDs correspond to the initial database seed data: `INC-001` through `INC-005`.",
+        "metadata": {
+            "title": "TechNova Internal Knowledge Base",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/README.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 3,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-002-CHUNK-005",
+        "document_id": "DOC-002",
+        "content": "## Use in the RAG project\nThese Markdown files are source documents. The ingestion pipeline will later:\n1. discover files,\n2. extract text and metadata,\n3. split text into chunks,\n4. generate embeddings,\n5. store chunks and metadata in the vector database,\n6. extract entities and relationships for the knowledge graph.",
+        "metadata": {
+            "title": "TechNova Internal Knowledge Base",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/README.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 4,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-002-CHUNK-006",
+        "document_id": "DOC-002",
+        "content": "The PostgreSQL database remains the authoritative source for structured service, team, incident, user, and document metadata. Do not treat this documentation as a replacement for those structured records.\n\n## Suggested next step\nCopy the `data/raw/markdown/` directory into your project under `data/raw/markdown/`. Then we can register the documents in PostgreSQL and build the ingestion pipeline.",
+        "metadata": {
+            "title": "TechNova Internal Knowledge Base",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/README.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 5,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-003-CHUNK-001",
+        "document_id": "DOC-003",
+        "content": "# TechNova — System Architecture\n\n## 1. Architecture Overview\n\nTechNova uses a microservices-based architecture.\n\nThe platform consists of multiple independently managed\nservices that communicate through internal APIs and\nservice integrations.\n\nEach service is responsible for a specific business capability.\n\nThe architecture is designed to separate business responsibilities\nwhile allowing services to collaborate to complete customer workflows.\n\n## 2. Core Services",
+        "metadata": {
+            "title": "TechNova — System Architecture",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/architecture/system_architecture.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Inventory Service",
+                "Notification Service",
+                "Order Management Service",
+                "Payment Service"
+            ],
+            "chunk_index": 0,
+            "total_chunks": 15
+        }
+    },
+    {
+        "chunk_id": "DOC-003-CHUNK-002",
+        "document_id": "DOC-003",
+        "content": "## 2. Core Services\n\nThe platform currently contains five core services.\n\n### Payment Service\n\nService ID: SVC-001\n\nOwner: Payments Team\n\nResponsibility: Processes customer payments and returns\ntransaction results to dependent services.\n\nCriticality: CRITICAL\n\n### Authentication Service\n\nService ID: SVC-002\n\nOwner: Platform Team\n\nResponsibility: Authenticates users and validates\nauthentication tokens.\n\nCriticality: CRITICAL\n\n### Notification Service\n\nService ID: SVC-003",
+        "metadata": {
+            "title": "TechNova — System Architecture",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/architecture/system_architecture.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Inventory Service",
+                "Notification Service",
+                "Order Management Service",
+                "Payment Service"
+            ],
+            "chunk_index": 1,
+            "total_chunks": 15
+        }
+    },
+    {
+        "chunk_id": "DOC-003-CHUNK-003",
+        "document_id": "DOC-003",
+        "content": "Criticality: CRITICAL\n\n### Notification Service\n\nService ID: SVC-003\n\nOwner: Communications Team\n\nResponsibility: Delivers transactional and operational\nnotifications to customers.\n\nCriticality: MEDIUM\n\n### Order Management Service\n\nService ID: SVC-004\n\nOwner: Commerce Team\n\nResponsibility: Coordinates customer order processing\nand communicates with payment and inventory services.\n\nCriticality: HIGH\n\n### Inventory Service\n\nService ID: SVC-005\n\nOwner: Supply Chain Team",
+        "metadata": {
+            "title": "TechNova — System Architecture",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/architecture/system_architecture.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Inventory Service",
+                "Notification Service",
+                "Order Management Service",
+                "Payment Service"
+            ],
+            "chunk_index": 2,
+            "total_chunks": 15
+        }
+    },
+    {
+        "chunk_id": "DOC-003-CHUNK-004",
+        "document_id": "DOC-003",
+        "content": "Criticality: HIGH\n\n### Inventory Service\n\nService ID: SVC-005\n\nOwner: Supply Chain Team\n\nResponsibility: Maintains product stock information\nand provides inventory availability data.\n\nCriticality: HIGH\n\n## 3. Service Ownership\n\nEvery core service has a designated owning team.",
+        "metadata": {
+            "title": "TechNova — System Architecture",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/architecture/system_architecture.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Inventory Service",
+                "Notification Service",
+                "Order Management Service",
+                "Payment Service"
+            ],
+            "chunk_index": 3,
+            "total_chunks": 15
+        }
+    },
+    {
+        "chunk_id": "DOC-003-CHUNK-005",
+        "document_id": "DOC-003",
+        "content": "Criticality: HIGH\n\n## 3. Service Ownership\n\nEvery core service has a designated owning team.\n\n| Service                  | Owning Team         |\n| ------------------------ | ------------------- |\n| Payment Service          | Payments Team       |\n| Authentication Service   | Platform Team       |\n| Notification Service     | Communications Team |\n| Order Management Service | Commerce Team       |\n| Inventory Service        | Supply Chain Team   |",
+        "metadata": {
+            "title": "TechNova — System Architecture",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/architecture/system_architecture.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Inventory Service",
+                "Notification Service",
+                "Order Management Service",
+                "Payment Service"
+            ],
+            "chunk_index": 4,
+            "total_chunks": 15
+        }
+    },
+    {
+        "chunk_id": "DOC-003-CHUNK-006",
+        "document_id": "DOC-003",
+        "content": "The owning team is responsible for service reliability,\nmaintenance, monitoring, and incident investigation.\n\n## 4. Service Dependencies\n\nThe platform has the following direct service dependencies.\n\n### Order Management Service → Payment Service\n\nThe Order Management Service depends on the Payment Service\nto process customer transactions during order placement.\n\nA payment failure can interrupt order completion.\n\n### Order Management Service → Inventory Service",
+        "metadata": {
+            "title": "TechNova — System Architecture",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/architecture/system_architecture.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Inventory Service",
+                "Notification Service",
+                "Order Management Service",
+                "Payment Service"
+            ],
+            "chunk_index": 5,
+            "total_chunks": 15
+        }
+    },
+    {
+        "chunk_id": "DOC-003-CHUNK-007",
+        "document_id": "DOC-003",
+        "content": "### Order Management Service → Inventory Service\n\nThe Order Management Service depends on the Inventory Service\nto check product availability.\n\nIncorrect inventory information can affect order fulfillment.\n\n### Payment Service → Authentication Service\n\nThe Payment Service depends on the Authentication Service\nfor authentication token validation.\n\nAuthentication failures can result in rejected payment requests.\n\n### Payment Service → Notification Service",
+        "metadata": {
+            "title": "TechNova — System Architecture",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/architecture/system_architecture.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Inventory Service",
+                "Notification Service",
+                "Order Management Service",
+                "Payment Service"
+            ],
+            "chunk_index": 6,
+            "total_chunks": 15
+        }
+    },
+    {
+        "chunk_id": "DOC-003-CHUNK-008",
+        "document_id": "DOC-003",
+        "content": "### Payment Service → Notification Service\n\nThe Payment Service communicates with the Notification Service\nto trigger payment-related customer notifications.\n\nNotification failures can delay customer communication\nwithout necessarily preventing payment processing.\n\n## 5. Dependency Direction\n\nThe dependency direction represents which service requires\nanother service to complete its operation.\n\nThe dependency relationships are:",
+        "metadata": {
+            "title": "TechNova — System Architecture",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/architecture/system_architecture.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Inventory Service",
+                "Notification Service",
+                "Order Management Service",
+                "Payment Service"
+            ],
+            "chunk_index": 7,
+            "total_chunks": 15
+        }
+    },
+    {
+        "chunk_id": "DOC-003-CHUNK-009",
+        "document_id": "DOC-003",
+        "content": "The dependency relationships are:\n\n- Order Management Service depends on Payment Service.\n- Order Management Service depends on Inventory Service.\n- Payment Service depends on Authentication Service.\n- Payment Service depends on Notification Service.\n\nA dependency does not automatically mean that both services\nare owned by the same team.\n\n## 6. Business Workflow\n\nA typical customer order involves several services.",
+        "metadata": {
+            "title": "TechNova — System Architecture",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/architecture/system_architecture.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Inventory Service",
+                "Notification Service",
+                "Order Management Service",
+                "Payment Service"
+            ],
+            "chunk_index": 8,
+            "total_chunks": 15
+        }
+    },
+    {
+        "chunk_id": "DOC-003-CHUNK-010",
+        "document_id": "DOC-003",
+        "content": "A typical customer order involves several services.\n\n1. The customer submits an order.\n2. The Order Management Service receives the request.\n3. The Inventory Service provides product availability.\n4. The Payment Service processes the transaction.\n5. The Authentication Service validates payment-related credentials.\n6. The Payment Service returns the transaction result.\n7. The Order Management Service updates the order status.\n8. The Notification Service sends relevant customer updates.",
+        "metadata": {
+            "title": "TechNova — System Architecture",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/architecture/system_architecture.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Inventory Service",
+                "Notification Service",
+                "Order Management Service",
+                "Payment Service"
+            ],
+            "chunk_index": 9,
+            "total_chunks": 15
+        }
+    },
+    {
+        "chunk_id": "DOC-003-CHUNK-011",
+        "document_id": "DOC-003",
+        "content": "The workflow depends on the availability and reliability\nof multiple services.\n\n## 7. Potential Failure Propagation\n\nA failure in one service may affect services that depend on it.\n\n### Authentication Service Failure\n\nIf the Authentication Service cannot validate tokens:\n\n- Payment requests may be rejected.\n- The Payment Service may fail to complete transactions.\n- The Order Management Service may be unable to complete\n  orders that require successful payment.\n\n### Payment Service Failure",
+        "metadata": {
+            "title": "TechNova — System Architecture",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/architecture/system_architecture.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Inventory Service",
+                "Notification Service",
+                "Order Management Service",
+                "Payment Service"
+            ],
+            "chunk_index": 10,
+            "total_chunks": 15
+        }
+    },
+    {
+        "chunk_id": "DOC-003-CHUNK-012",
+        "document_id": "DOC-003",
+        "content": "### Payment Service Failure\n\nIf the Payment Service becomes unavailable:\n\n- Order Management Service may be unable to complete payments.\n- Customer orders may remain pending.\n- Payment-related notifications may not be triggered.\n\n### Inventory Service Failure\n\nIf the Inventory Service becomes unavailable:\n\n- Order Management Service may be unable to verify stock.\n- Order processing may be delayed or interrupted.\n\n### Notification Service Failure",
+        "metadata": {
+            "title": "TechNova — System Architecture",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/architecture/system_architecture.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Inventory Service",
+                "Notification Service",
+                "Order Management Service",
+                "Payment Service"
+            ],
+            "chunk_index": 11,
+            "total_chunks": 15
+        }
+    },
+    {
+        "chunk_id": "DOC-003-CHUNK-013",
+        "document_id": "DOC-003",
+        "content": "### Notification Service Failure\n\nIf the Notification Service becomes unavailable:\n\n- Payment confirmation notifications may be delayed.\n- Order status notifications may not reach customers.\n\n## 8. Incident Investigation and Ownership\n\nWhen an incident affects multiple services, investigation\nshould consider both the directly affected service and\nits dependency relationships.\n\nThe responsible teams should coordinate as follows:",
+        "metadata": {
+            "title": "TechNova — System Architecture",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/architecture/system_architecture.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Inventory Service",
+                "Notification Service",
+                "Order Management Service",
+                "Payment Service"
+            ],
+            "chunk_index": 12,
+            "total_chunks": 15
+        }
+    },
+    {
+        "chunk_id": "DOC-003-CHUNK-014",
+        "document_id": "DOC-003",
+        "content": "The responsible teams should coordinate as follows:\n\n| Service                  | Responsible Team    |\n| ------------------------ | ------------------- |\n| Payment Service          | Payments Team       |\n| Authentication Service   | Platform Team       |\n| Notification Service     | Communications Team |\n| Order Management Service | Commerce Team       |\n| Inventory Service        | Supply Chain Team   |",
+        "metadata": {
+            "title": "TechNova — System Architecture",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/architecture/system_architecture.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Inventory Service",
+                "Notification Service",
+                "Order Management Service",
+                "Payment Service"
+            ],
+            "chunk_index": 13,
+            "total_chunks": 15
+        }
+    },
+    {
+        "chunk_id": "DOC-003-CHUNK-015",
+        "document_id": "DOC-003",
+        "content": "The team owning the affected service should lead\nthe investigation and coordinate with dependent-service owners.\n\n## 9. Architecture Documentation Purpose\n\nThis document describes the service topology,\nownership relationships, dependency direction,\nand potential failure propagation paths.\n\nIt should be used alongside individual service documents,\nincident postmortems, and operational runbooks\nwhen investigating cross-service problems.",
+        "metadata": {
+            "title": "TechNova — System Architecture",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/architecture/system_architecture.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Inventory Service",
+                "Notification Service",
+                "Order Management Service",
+                "Payment Service"
+            ],
+            "chunk_index": 14,
+            "total_chunks": 15
+        }
+    },
+    {
+        "chunk_id": "DOC-004-CHUNK-001",
+        "document_id": "DOC-004",
+        "content": "# TechNova — Company Overview\n\n## 1. About the Company\n\nTechNova is a fictional technology company that provides\ndigital commerce and payment solutions.\n\nThe company operates a cloud-based platform that allows\ncustomers to browse products, place orders, make payments,\nand receive notifications about their transactions.\n\nThe platform consists of multiple interconnected microservices\nthat work together to deliver these capabilities.\n\n## 2. Engineering Organization",
+        "metadata": {
+            "title": "TechNova — Company Overview",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/company/company_overview.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 0,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-004-CHUNK-002",
+        "document_id": "DOC-004",
+        "content": "## 2. Engineering Organization\n\nTechNova's engineering organization is divided into five teams:\n\n### Payments Team\n\nResponsible for payment processing, transaction reliability,\nand payment-related integrations.\n\n### Platform Team\n\nResponsible for authentication, authorization, and shared\nplatform infrastructure.\n\n### Communications Team\n\nResponsible for email delivery and customer notifications.\n\n### Commerce Team\n\nResponsible for order processing and order lifecycle management.",
+        "metadata": {
+            "title": "TechNova — Company Overview",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/company/company_overview.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 1,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-004-CHUNK-003",
+        "document_id": "DOC-004",
+        "content": "### Commerce Team\n\nResponsible for order processing and order lifecycle management.\n\n### Supply Chain Team\n\nResponsible for inventory management and stock synchronization.\n\n## 3. Core Technology Services\n\nThe company currently operates five core services:\n\n1. Payment Service\n2. Authentication Service\n3. Notification Service\n4. Order Management Service\n5. Inventory Service\n\nThese services communicate with one another through\ninternal APIs and service integrations.",
+        "metadata": {
+            "title": "TechNova — Company Overview",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/company/company_overview.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 2,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-004-CHUNK-004",
+        "document_id": "DOC-004",
+        "content": "These services communicate with one another through\ninternal APIs and service integrations.\n\n## 4. High-Level Business Workflow\n\nA typical customer order follows this workflow:\n\n1. A customer places an order.\n2. The Order Management Service processes the order.\n3. The Inventory Service checks product availability.\n4. The Payment Service processes the transaction.\n5. The Authentication Service supports secure payment operations.\n6. The Notification Service sends transaction updates.",
+        "metadata": {
+            "title": "TechNova — Company Overview",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/company/company_overview.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 3,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-004-CHUNK-005",
+        "document_id": "DOC-004",
+        "content": "The workflow depends on reliable communication between\nmultiple services.\n\nA failure in one service may affect other dependent services\nand interrupt the customer experience.\n\n## 5. Documentation Purpose\n\nThis documentation repository contains internal technical\nand operational knowledge about TechNova.\n\nIt includes:\n\n- Service documentation\n- System architecture documentation\n- Operational runbooks\n- Incident postmortems\n- Internal company policies",
+        "metadata": {
+            "title": "TechNova — Company Overview",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/company/company_overview.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 4,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-004-CHUNK-006",
+        "document_id": "DOC-004",
+        "content": "These documents are intended to help engineering teams\nunderstand, operate, troubleshoot, and maintain the platform.",
+        "metadata": {
+            "title": "TechNova — Company Overview",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/company/company_overview.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 5,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-005-CHUNK-001",
+        "document_id": "DOC-005",
+        "content": "# Notification Delivery Runbook\n\n## 1. Purpose and Scope\nGuide the Communications Team through delayed or failed notification delivery.\n\nPrimary service: Notification Service (`SVC-003`).\n\n## 2. Initial Assessment\n1. Identify the notification event type and time window.\n2. Determine whether messages are delayed, rejected, or not created.\n3. Check Notification Service health.\n4. Inspect queue depth and age of pending messages.\n5. Confirm whether the originating business event occurred.",
+        "metadata": {
+            "title": "Notification Delivery Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/notification/notification_delivery_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Notification Service"
+            ],
+            "chunk_index": 0,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-005-CHUNK-002",
+        "document_id": "DOC-005",
+        "content": "## 3. Delivery Delay\n1. Inspect processing backlog.\n2. Review provider response times and availability.\n3. Check worker health and resource utilization.\n4. Inspect retry volume and backoff behavior.\n5. Estimate the affected message scope.\n6. Coordinate with the source service team if events are not arriving.",
+        "metadata": {
+            "title": "Notification Delivery Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/notification/notification_delivery_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Notification Service"
+            ],
+            "chunk_index": 1,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-005-CHUNK-003",
+        "document_id": "DOC-005",
+        "content": "## 4. Delivery Failure\n1. Inspect provider response categories.\n2. Validate recipient information using approved privacy practices.\n3. Check message formatting and template errors.\n4. Inspect failed and dead-letter records.\n5. Retry only according to the approved retry policy.",
+        "metadata": {
+            "title": "Notification Delivery Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/notification/notification_delivery_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Notification Service"
+            ],
+            "chunk_index": 2,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-005-CHUNK-004",
+        "document_id": "DOC-005",
+        "content": "## 5. Payment Notification Cases\nPayment Service (`SVC-001`) sends payment-related notification events. Confirm the transaction outcome independently before communicating a payment status to customers. Engage the Payments Team if the event was not produced or its content is incorrect.\n\n## 6. Recovery Verification\nConfirm that new notifications are being processed, backlog is decreasing, and representative delivery outcomes are successful.",
+        "metadata": {
+            "title": "Notification Delivery Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/notification/notification_delivery_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Notification Service"
+            ],
+            "chunk_index": 3,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-005-CHUNK-005",
+        "document_id": "DOC-005",
+        "content": "## 7. Related Documents\n- `service_docs/notification_service.md`\n- `service_docs/payment_service.md`\n- `runbooks/common/incident_response_runbook.md`",
+        "metadata": {
+            "title": "Notification Delivery Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/notification/notification_delivery_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Notification Service"
+            ],
+            "chunk_index": 4,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-006-CHUNK-001",
+        "document_id": "DOC-006",
+        "content": "# TechNova Document Access Policy\n\n## 1. Purpose\nDefine baseline rules for classifying and accessing internal knowledge documents.\n\n## 2. Access Levels\nThe project database uses these document access levels:\n- PUBLIC: approved for unrestricted organizational access.\n- INTERNAL: available to authenticated employees with a business need.\n- CONFIDENTIAL: limited to explicitly authorized groups or roles.\n- RESTRICTED: tightly controlled access requiring explicit authorization.",
+        "metadata": {
+            "title": "TechNova Document Access Policy",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/policies/document_access_policy.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 0,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-006-CHUNK-002",
+        "document_id": "DOC-006",
+        "content": "These labels are examples for the learning project. A real organization must define precise classification criteria and handling requirements.",
+        "metadata": {
+            "title": "TechNova Document Access Policy",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/policies/document_access_policy.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 1,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-006-CHUNK-003",
+        "document_id": "DOC-006",
+        "content": "## 3. Access Principles\n- Grant only the access required for a user's role.\n- Validate authorization before retrieving or presenting document chunks.\n- Apply access restrictions consistently to search results, citations, summaries, and cached content.\n- Do not rely on prompt instructions alone to enforce access control.\n- Log access decisions without recording secrets or unnecessary sensitive content.",
+        "metadata": {
+            "title": "TechNova Document Access Policy",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/policies/document_access_policy.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 2,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-006-CHUNK-004",
+        "document_id": "DOC-006",
+        "content": "## 4. RAG Retrieval Requirements\nThe retrieval layer must apply user authorization filters before returning content. Unauthorized chunks must not be exposed through generated answers, citations, debug output, or fallback paths.\n\n## 5. Document Metadata\nEach registered document should have a stable identifier, title, type, storage URI, access level, version, and timestamps. Related service references should be maintained in the structured database.",
+        "metadata": {
+            "title": "TechNova Document Access Policy",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/policies/document_access_policy.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 3,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-006-CHUNK-005",
+        "document_id": "DOC-006",
+        "content": "## 6. Incident Handling\nSuspected unauthorized disclosure must be reported through the incident-management process. Preserve relevant evidence and follow the organization's security response procedures.\n\n## 7. Review\nReview access assignments when users change teams or roles and when document classification changes.",
+        "metadata": {
+            "title": "TechNova Document Access Policy",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/policies/document_access_policy.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 4,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-007-CHUNK-001",
+        "document_id": "DOC-007",
+        "content": "# TechNova Incident Management Policy\n\n## 1. Purpose\nDefine consistent expectations for identifying, assessing, coordinating, resolving, and reviewing technology incidents.\n\n## 2. Scope\nThis policy applies to the engineering teams responsible for TechNova's core services.\n\n## 3. Incident Ownership\nThe team that owns the directly affected service leads initial technical investigation. Other teams must be engaged when their services or responsibilities are implicated.",
+        "metadata": {
+            "title": "TechNova Incident Management Policy",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/policies/incident_management_policy.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 0,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-007-CHUNK-002",
+        "document_id": "DOC-007",
+        "content": "## 4. Severity Assessment\nSeverity should be based on customer impact, business impact, scope, duration, and available workarounds. Service criticality is an input to assessment but does not determine incident severity by itself.",
+        "metadata": {
+            "title": "TechNova Incident Management Policy",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/policies/incident_management_policy.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 1,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-007-CHUNK-003",
+        "document_id": "DOC-007",
+        "content": "## 5. Incident Records\nAn incident record should include:\n- Unique incident identifier.\n- Summary and observed symptoms.\n- Start time and, when known, resolution time.\n- Severity and current status.\n- Affected services.\n- Relevant teams.\n- Evidence, decisions, and follow-up actions.\n\n## 6. Communication\nIncident updates should distinguish confirmed facts from hypotheses. Updates should describe known impact, current investigation, mitigation, and next communication expectations.",
+        "metadata": {
+            "title": "TechNova Incident Management Policy",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/policies/incident_management_policy.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 2,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-007-CHUNK-004",
+        "document_id": "DOC-007",
+        "content": "## 7. Security and Privacy\nDo not include passwords, API keys, raw authentication tokens, or unnecessary personal data in incident records. Follow approved access and retention requirements.\n\n## 8. Post-Incident Review\nResolved incidents that meet the organization's review criteria should have a postmortem. Reviews should focus on system conditions, contributing factors, learning, and actionable improvements rather than blame.",
+        "metadata": {
+            "title": "TechNova Incident Management Policy",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/policies/incident_management_policy.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 3,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-007-CHUNK-005",
+        "document_id": "DOC-007",
+        "content": "## 9. Policy Review\nThe policy owner should review this document periodically and after material changes to the incident-management process.",
+        "metadata": {
+            "title": "TechNova Incident Management Policy",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/policies/incident_management_policy.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 4,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-008-CHUNK-001",
+        "document_id": "DOC-008",
+        "content": "# Incident Postmortem — INC-001 Payment Processing Failure\n\n## 1. Incident Metadata\n- Incident ID: INC-001\n- Title: Payment Processing Failure\n- Severity: CRITICAL\n- Status: RESOLVED\n- Started: 2026-12-01 10:00 (UTC+05:30)\n- Resolved: 2026-12-01 11:30 (UTC+05:30)\n- Primary services: Payment Service (`SVC-001`), Authentication Service (`SVC-002`)\n- Primary teams: Payments Team, Platform Team",
+        "metadata": {
+            "title": "Incident Postmortem — INC-001 Payment Processing Failure",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-001_payment_processing_failure.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Payment Service"
+            ],
+            "chunk_index": 0,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-008-CHUNK-002",
+        "document_id": "DOC-008",
+        "content": "## 2. Summary\nPayment transactions failed because authentication token validation errors affected the payment workflow. The incident involved both Payment Service and Authentication Service.\n\n## 3. Customer and Business Impact\nCustomers attempting affected transactions could not complete payment successfully during the incident window. Order processing that required successful payment was consequently affected.",
+        "metadata": {
+            "title": "Incident Postmortem — INC-001 Payment Processing Failure",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-001_payment_processing_failure.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Payment Service"
+            ],
+            "chunk_index": 1,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-008-CHUNK-003",
+        "document_id": "DOC-008",
+        "content": "## 4. Detection\nThe incident was identified through payment failures and token-validation errors reported by the payment workflow.\n\n## 5. Investigation\nThe Payments Team inspected transaction failures and Payment Service logs. Investigation identified authentication token validation as a contributing failure area. The Platform Team was involved to investigate the Authentication Service behavior.",
+        "metadata": {
+            "title": "Incident Postmortem — INC-001 Payment Processing Failure",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-001_payment_processing_failure.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Payment Service"
+            ],
+            "chunk_index": 2,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-008-CHUNK-004",
+        "document_id": "DOC-008",
+        "content": "## 6. Root Cause\nThe seeded incident description identifies token validation errors in Authentication Service as the cause. Detailed code-level root-cause evidence is not included in this synthetic postmortem.\n\n## 7. Resolution\nThe incident record indicates that service was restored and the incident was resolved. Exact remediation commands and deployment details are intentionally not specified.",
+        "metadata": {
+            "title": "Incident Postmortem — INC-001 Payment Processing Failure",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-001_payment_processing_failure.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Payment Service"
+            ],
+            "chunk_index": 3,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-008-CHUNK-005",
+        "document_id": "DOC-008",
+        "content": "## 8. Lessons Learned\n- Payment failures should be correlated with authentication validation outcomes.\n- Dependency health should be visible during payment incident triage.\n- Transaction status must be checked before retrying requests.\n\n## 9. Follow-up Actions\n- Improve dashboards linking payment errors to authentication validation errors.\n- Review alerting for authentication failures affecting payment traffic.\n- Keep the payment and authentication runbooks aligned.",
+        "metadata": {
+            "title": "Incident Postmortem — INC-001 Payment Processing Failure",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-001_payment_processing_failure.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Payment Service"
+            ],
+            "chunk_index": 4,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-008-CHUNK-006",
+        "document_id": "DOC-008",
+        "content": "## 10. Related Documents\n- `service_docs/payment_service.md`\n- `service_docs/authentication_service.md`\n- `runbooks/payment/payment_failure_runbook.md`\n- `runbooks/authentication/authentication_failure_runbook.md`",
+        "metadata": {
+            "title": "Incident Postmortem — INC-001 Payment Processing Failure",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-001_payment_processing_failure.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Payment Service"
+            ],
+            "chunk_index": 5,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-009-CHUNK-001",
+        "document_id": "DOC-009",
+        "content": "# Incident Postmortem — INC-002 Notification Delivery Delay\n\n## 1. Incident Metadata\n- Incident ID: INC-002\n- Title: Notification Delivery Delay\n- Severity: MEDIUM\n- Status: RESOLVED\n- Started: 2026-12-03 14:00 (UTC+05:30)\n- Resolved: 2026-12-03 15:45 (UTC+05:30)\n- Primary service: Notification Service (`SVC-003`)\n- Primary team: Communications Team\n\n## 2. Summary\nCustomer email notifications were delayed during the incident window.",
+        "metadata": {
+            "title": "Incident Postmortem — INC-002 Notification Delivery Delay",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-002_notification_delivery_delay.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Notification Service"
+            ],
+            "chunk_index": 0,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-009-CHUNK-002",
+        "document_id": "DOC-009",
+        "content": "## 2. Summary\nCustomer email notifications were delayed during the incident window.\n\n## 3. Customer and Business Impact\nCustomers may have received transactional email notifications later than expected. A notification delay should not be interpreted as proof that the underlying payment or order operation failed.\n\n## 4. Detection\nThe incident was recorded as a notification delivery delay affecting Notification Service.",
+        "metadata": {
+            "title": "Incident Postmortem — INC-002 Notification Delivery Delay",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-002_notification_delivery_delay.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Notification Service"
+            ],
+            "chunk_index": 1,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-009-CHUNK-003",
+        "document_id": "DOC-009",
+        "content": "## 5. Investigation\nThe Communications Team should review message-processing backlog, delivery-provider responses, worker health, and retry behavior. Detailed provider logs are not part of this synthetic dataset.\n\n## 6. Root Cause\nThe initial incident record describes a notification delivery delay but does not specify a confirmed technical root cause. Provider degradation or processing backlog are investigation hypotheses, not established facts.",
+        "metadata": {
+            "title": "Incident Postmortem — INC-002 Notification Delivery Delay",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-002_notification_delivery_delay.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Notification Service"
+            ],
+            "chunk_index": 2,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-009-CHUNK-004",
+        "document_id": "DOC-009",
+        "content": "## 7. Resolution\nThe incident record indicates that the issue was resolved at the recorded resolution time. Specific remediation details are not available in the seed data.\n\n## 8. Lessons Learned\n- Track business-event status separately from notification-delivery status.\n- Monitor queue depth and message age.\n- Make delivery retries observable.",
+        "metadata": {
+            "title": "Incident Postmortem — INC-002 Notification Delivery Delay",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-002_notification_delivery_delay.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Notification Service"
+            ],
+            "chunk_index": 3,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-009-CHUNK-005",
+        "document_id": "DOC-009",
+        "content": "## 9. Follow-up Actions\n- Add or review backlog and provider-latency alerts.\n- Document notification retry and dead-letter procedures.\n- Ensure support teams can verify the underlying transaction independently.\n\n## 10. Related Documents\n- `service_docs/notification_service.md`\n- `runbooks/notification/notification_delivery_runbook.md`",
+        "metadata": {
+            "title": "Incident Postmortem — INC-002 Notification Delivery Delay",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-002_notification_delivery_delay.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Notification Service"
+            ],
+            "chunk_index": 4,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-010-CHUNK-001",
+        "document_id": "DOC-010",
+        "content": "# Incident Record and Investigation Notes — INC-003 Inventory Synchronization Failure\n\n## 1. Incident Metadata\n- Incident ID: INC-003\n- Title: Inventory Synchronization Failure\n- Severity: HIGH\n- Status: INVESTIGATING\n- Started: 2026-12-05 09:00 (UTC+05:30)\n- Resolved: Not recorded\n- Affected services: Inventory Service (`SVC-005`), Order Management Service (`SVC-004`)\n- Primary team: Supply Chain Team\n- Coordinating team: Commerce Team",
+        "metadata": {
+            "title": "Incident Record and Investigation Notes — INC-003 Inventory Synchronization Failure",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-003_inventory_synchronization_failure.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service",
+                "Order Management Service"
+            ],
+            "chunk_index": 0,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-010-CHUNK-002",
+        "document_id": "DOC-010",
+        "content": "## 2. Summary\nInventory quantities were not synchronized correctly. The incident record indicates that both Inventory Service and Order Management Service were affected.\n\n## 3. Potential Business Impact\nInaccurate inventory information may cause incorrect product-availability decisions and delay order fulfillment.",
+        "metadata": {
+            "title": "Incident Record and Investigation Notes — INC-003 Inventory Synchronization Failure",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-003_inventory_synchronization_failure.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service",
+                "Order Management Service"
+            ],
+            "chunk_index": 1,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-010-CHUNK-003",
+        "document_id": "DOC-010",
+        "content": "## 4. Current Investigation\nThe Supply Chain Team should inspect synchronization job status, failed updates, record timestamps, and consistency between relevant inventory records. The Commerce Team should assess whether order processing received stale availability information.\n\n## 5. Root Cause\nNot yet confirmed. Do not treat any suspected synchronization mechanism or database issue as established fact until supported by evidence.",
+        "metadata": {
+            "title": "Incident Record and Investigation Notes — INC-003 Inventory Synchronization Failure",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-003_inventory_synchronization_failure.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service",
+                "Order Management Service"
+            ],
+            "chunk_index": 2,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-010-CHUNK-004",
+        "document_id": "DOC-010",
+        "content": "## 6. Current Status\nThe initial database record is `INVESTIGATING`, with no resolution timestamp. This document intentionally preserves that status rather than inventing a resolution.\n\n## 7. Investigation Checklist\n- Identify affected products and records.\n- Determine the last successful synchronization.\n- Inspect failed or delayed updates.\n- Compare source and destination values.\n- Assess orders affected by stale inventory responses.\n- Record findings and approved corrective actions.",
+        "metadata": {
+            "title": "Incident Record and Investigation Notes — INC-003 Inventory Synchronization Failure",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-003_inventory_synchronization_failure.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service",
+                "Order Management Service"
+            ],
+            "chunk_index": 3,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-010-CHUNK-005",
+        "document_id": "DOC-010",
+        "content": "## 8. Related Documents\n- `service_docs/inventory_service.md`\n- `service_docs/order_management_service.md`\n- `runbooks/inventory/inventory_sync_failure_runbook.md`",
+        "metadata": {
+            "title": "Incident Record and Investigation Notes — INC-003 Inventory Synchronization Failure",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-003_inventory_synchronization_failure.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service",
+                "Order Management Service"
+            ],
+            "chunk_index": 4,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-011-CHUNK-001",
+        "document_id": "DOC-011",
+        "content": "# Incident Postmortem — INC-004 Authentication Service Outage\n\n## 1. Incident Metadata\n- Incident ID: INC-004\n- Title: Authentication Service Outage\n- Severity: CRITICAL\n- Status: RESOLVED\n- Started: 2026-12-07 08:00 (UTC+05:30)\n- Resolved: 2026-12-07 09:15 (UTC+05:30)\n- Primary service: Authentication Service (`SVC-002`)\n- Also affected: Payment Service (`SVC-001`)\n- Primary team: Platform Team\n- Coordinating team: Payments Team",
+        "metadata": {
+            "title": "Incident Postmortem — INC-004 Authentication Service Outage",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-004_authentication_service_outage.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Payment Service"
+            ],
+            "chunk_index": 0,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-011-CHUNK-002",
+        "document_id": "DOC-011",
+        "content": "## 2. Summary\nAuthentication Service became unavailable, affecting authentication requests and payment authentication.\n\n## 3. Customer and Business Impact\nOperations requiring authentication validation were interrupted. Payment authentication failures were also recorded as an impact.",
+        "metadata": {
+            "title": "Incident Postmortem — INC-004 Authentication Service Outage",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-004_authentication_service_outage.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Payment Service"
+            ],
+            "chunk_index": 1,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-011-CHUNK-003",
+        "document_id": "DOC-011",
+        "content": "## 4. Investigation\nThe Platform Team should examine Authentication Service availability, application and infrastructure logs, and recent changes. The Payments Team should correlate payment failures with authentication-service availability.\n\n## 5. Root Cause\nThe initial incident record confirms an Authentication Service outage but does not provide a detailed technical root cause. Further details should not be inferred.",
+        "metadata": {
+            "title": "Incident Postmortem — INC-004 Authentication Service Outage",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-004_authentication_service_outage.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Payment Service"
+            ],
+            "chunk_index": 2,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-011-CHUNK-004",
+        "document_id": "DOC-011",
+        "content": "## 6. Resolution\nThe incident record indicates that the service was restored and the incident resolved at the recorded time.\n\n## 7. Lessons Learned\n- Authentication availability is important to dependent payment operations.\n- Dependency-aware alerts can help identify downstream impact.\n- Recovery verification should include a payment workflow check.",
+        "metadata": {
+            "title": "Incident Postmortem — INC-004 Authentication Service Outage",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-004_authentication_service_outage.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Payment Service"
+            ],
+            "chunk_index": 3,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-011-CHUNK-005",
+        "document_id": "DOC-011",
+        "content": "## 8. Follow-up Actions\n- Review authentication availability monitoring.\n- Verify dependency dashboards for Payment Service.\n- Keep authentication and payment recovery procedures aligned.\n\n## 9. Related Documents\n- `service_docs/authentication_service.md`\n- `service_docs/payment_service.md`\n- `runbooks/authentication/authentication_failure_runbook.md`",
+        "metadata": {
+            "title": "Incident Postmortem — INC-004 Authentication Service Outage",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-004_authentication_service_outage.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service",
+                "Payment Service"
+            ],
+            "chunk_index": 4,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-012-CHUNK-001",
+        "document_id": "DOC-012",
+        "content": "# Incident Record and Investigation Notes — INC-005 Order Processing Latency\n\n## 1. Incident Metadata\n- Incident ID: INC-005\n- Title: Order Processing Latency\n- Severity: HIGH\n- Status: OPEN\n- Started: 2026-12-10 16:00 (UTC+05:30)\n- Resolved: Not recorded\n- Affected services: Order Management Service (`SVC-004`), Payment Service (`SVC-001`), Inventory Service (`SVC-005`)\n- Primary team: Commerce Team\n- Coordinating teams: Payments Team, Supply Chain Team",
+        "metadata": {
+            "title": "Incident Record and Investigation Notes — INC-005 Order Processing Latency",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-005_order_processing_latency.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service",
+                "Order Management Service",
+                "Payment Service"
+            ],
+            "chunk_index": 0,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-012-CHUNK-002",
+        "document_id": "DOC-012",
+        "content": "## 2. Summary\nOrder processing latency was reported. The incident record identifies slow payment responses and slow inventory responses as impacts involving the related services.\n\n## 3. Potential Business Impact\nCustomers may experience delayed order completion. Requests may remain in progress or time out while dependent services respond slowly.",
+        "metadata": {
+            "title": "Incident Record and Investigation Notes — INC-005 Order Processing Latency",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-005_order_processing_latency.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service",
+                "Order Management Service",
+                "Payment Service"
+            ],
+            "chunk_index": 1,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-012-CHUNK-003",
+        "document_id": "DOC-012",
+        "content": "## 4. Current Investigation\nThe Commerce Team should identify slow operations in the order workflow. The Payments Team should investigate Payment Service response times, while the Supply Chain Team should investigate Inventory Service response times.\n\n## 5. Root Cause\nNot yet confirmed. The incident data identifies slow responses but does not establish the underlying cause.",
+        "metadata": {
+            "title": "Incident Record and Investigation Notes — INC-005 Order Processing Latency",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-005_order_processing_latency.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service",
+                "Order Management Service",
+                "Payment Service"
+            ],
+            "chunk_index": 2,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-012-CHUNK-004",
+        "document_id": "DOC-012",
+        "content": "## 6. Current Status\nThe initial database record is `OPEN`, with no resolution timestamp. This document does not claim that the incident has been resolved.",
+        "metadata": {
+            "title": "Incident Record and Investigation Notes — INC-005 Order Processing Latency",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-005_order_processing_latency.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service",
+                "Order Management Service",
+                "Payment Service"
+            ],
+            "chunk_index": 3,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-012-CHUNK-005",
+        "document_id": "DOC-012",
+        "content": "## 7. Investigation Checklist\n- Measure Order Management request latency.\n- Compare Payment Service and Inventory Service response times.\n- Inspect timeouts, retries, and resource utilization.\n- Identify whether latency is isolated to one dependency or both.\n- Record customer impact and mitigation attempts.\n- Verify end-to-end order processing after recovery.",
+        "metadata": {
+            "title": "Incident Record and Investigation Notes — INC-005 Order Processing Latency",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-005_order_processing_latency.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service",
+                "Order Management Service",
+                "Payment Service"
+            ],
+            "chunk_index": 4,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-012-CHUNK-006",
+        "document_id": "DOC-012",
+        "content": "## 8. Related Documents\n- `service_docs/order_management_service.md`\n- `service_docs/payment_service.md`\n- `service_docs/inventory_service.md`\n- `runbooks/order_management/order_processing_runbook.md`",
+        "metadata": {
+            "title": "Incident Record and Investigation Notes — INC-005 Order Processing Latency",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/postmortems/INC-005_order_processing_latency.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service",
+                "Order Management Service",
+                "Payment Service"
+            ],
+            "chunk_index": 5,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-013-CHUNK-001",
+        "document_id": "DOC-013",
+        "content": "# Authentication Failure Runbook\n\n## 1. Purpose and Scope\nGuide the Platform Team through token-validation failures and Authentication Service unavailability.\n\nPrimary service: Authentication Service (`SVC-002`).",
+        "metadata": {
+            "title": "Authentication Failure Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/authentication/authentication_failure_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service"
+            ],
+            "chunk_index": 0,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-013-CHUNK-002",
+        "document_id": "DOC-013",
+        "content": "Primary service: Authentication Service (`SVC-002`).\n\n## 2. Initial Assessment\n1. Identify affected callers and time window.\n2. Check Authentication Service health.\n3. Inspect application logs and validation error categories.\n4. Determine whether failures affect all tokens or a subset.\n5. Review recent deployments and configuration changes.",
+        "metadata": {
+            "title": "Authentication Failure Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/authentication/authentication_failure_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service"
+            ],
+            "chunk_index": 1,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-013-CHUNK-003",
+        "document_id": "DOC-013",
+        "content": "## 3. Token Validation Failures\n1. Check token expiration and issuer/audience expectations.\n2. Verify validation configuration and key/certificate availability through approved secure procedures.\n3. Compare failures across affected callers.\n4. Inspect recent changes to token issuance or validation.\n5. Avoid copying raw tokens into tickets or logs.",
+        "metadata": {
+            "title": "Authentication Failure Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/authentication/authentication_failure_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service"
+            ],
+            "chunk_index": 2,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-013-CHUNK-004",
+        "document_id": "DOC-013",
+        "content": "## 4. Service Unavailability\n1. Check process and health endpoint status.\n2. Review infrastructure and application errors.\n3. Verify network reachability from Payment Service.\n4. Inspect resource saturation and recent changes.\n5. Engage the relevant platform or infrastructure operator.",
+        "metadata": {
+            "title": "Authentication Failure Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/authentication/authentication_failure_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service"
+            ],
+            "chunk_index": 3,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-013-CHUNK-005",
+        "document_id": "DOC-013",
+        "content": "## 5. Downstream Impact\nPayment Service (`SVC-001`) depends on Authentication Service for token validation. If payment requests are affected, coordinate with the Payments Team. Order Management (`SVC-004`) may be indirectly affected because it depends on Payment Service.\n\n## 6. Recovery Verification\nValidate service health and perform an approved token-validation test. Ask the Payments Team to confirm that payment requests can complete through the normal workflow.",
+        "metadata": {
+            "title": "Authentication Failure Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/authentication/authentication_failure_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service"
+            ],
+            "chunk_index": 4,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-013-CHUNK-006",
+        "document_id": "DOC-013",
+        "content": "## 7. Related Documents\n- `service_docs/authentication_service.md`\n- `service_docs/payment_service.md`\n- `architecture/system_architecture.md`\n- `runbooks/common/incident_response_runbook.md`",
+        "metadata": {
+            "title": "Authentication Failure Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/authentication/authentication_failure_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service"
+            ],
+            "chunk_index": 5,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-014-CHUNK-001",
+        "document_id": "DOC-014",
+        "content": "# Common Runbook — Incident Response\n\n## 1. Purpose\nProvide a consistent process for reporting, assessing, coordinating, resolving, and documenting production incidents across TechNova.\n\n## 2. Applicability\nThis runbook applies to all five core services and their owning teams.",
+        "metadata": {
+            "title": "Common Runbook — Incident Response",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/common/incident_response_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 0,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-014-CHUNK-002",
+        "document_id": "DOC-014",
+        "content": "## 2. Applicability\nThis runbook applies to all five core services and their owning teams.\n\n## 3. Initial Assessment\n1. Record the time the issue was observed.\n2. Describe the symptoms and customer-visible impact.\n3. Identify affected service names and service IDs.\n4. Determine whether the issue is ongoing or intermittent.\n5. Check service health and recent operational changes.\n6. Create or update the incident record using the organization's incident process.",
+        "metadata": {
+            "title": "Common Runbook — Incident Response",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/common/incident_response_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 1,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-014-CHUNK-003",
+        "document_id": "DOC-014",
+        "content": "## 4. Severity Assessment\nUse the incident-management policy to assign severity. Consider customer impact, affected business workflows, duration, scope, and availability of workarounds. Do not infer severity from a service's criticality alone.",
+        "metadata": {
+            "title": "Common Runbook — Incident Response",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/common/incident_response_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 2,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-014-CHUNK-004",
+        "document_id": "DOC-014",
+        "content": "## 5. Investigation\n1. Start with evidence from the directly affected service.\n2. Check logs, metrics, traces, and dependency health where available.\n3. Build a timeline of observed events.\n4. Distinguish confirmed facts from hypotheses.\n5. Engage owning teams for implicated dependencies.\n6. Preserve relevant evidence while following data-retention and privacy rules.",
+        "metadata": {
+            "title": "Common Runbook — Incident Response",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/common/incident_response_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 3,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-014-CHUNK-005",
+        "document_id": "DOC-014",
+        "content": "## 6. Communication\n- Assign an incident lead.\n- Share concise updates with relevant stakeholders.\n- State known impact, current actions, and next update expectations.\n- Avoid sharing credentials, raw tokens, or unnecessary personal data.\n\n## 7. Recovery\n1. Apply an approved mitigation or fix.\n2. Verify service health.\n3. Verify the affected business workflow.\n4. Monitor for recurrence.\n5. Communicate recovery status.",
+        "metadata": {
+            "title": "Common Runbook — Incident Response",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/common/incident_response_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 4,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-014-CHUNK-006",
+        "document_id": "DOC-014",
+        "content": "## 8. Closure and Follow-up\n1. Record the resolution time and recovery evidence.\n2. Identify root cause when sufficiently established.\n3. Create a postmortem for incidents that meet the organization's review criteria.\n4. Assign corrective actions with owners.\n5. Update service documentation or runbooks when needed.\n\n## 9. Related Documents\n- `policies/incident_management_policy.md`\n- Service-specific runbooks under `runbooks/`",
+        "metadata": {
+            "title": "Common Runbook — Incident Response",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/common/incident_response_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 5,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-015-CHUNK-001",
+        "document_id": "DOC-015",
+        "content": "# Inventory Synchronization Failure Runbook\n\n## 1. Purpose and Scope\nGuide the Supply Chain Team through stale stock data, failed synchronization, and slow inventory responses.\n\nPrimary service: Inventory Service (`SVC-005`).",
+        "metadata": {
+            "title": "Inventory Synchronization Failure Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/inventory/inventory_sync_failure_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service"
+            ],
+            "chunk_index": 0,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-015-CHUNK-002",
+        "document_id": "DOC-015",
+        "content": "Primary service: Inventory Service (`SVC-005`).\n\n## 2. Initial Assessment\n1. Identify affected products or inventory records.\n2. Record the time of the last successful update.\n3. Check Inventory Service health and synchronization-job status.\n4. Inspect failed job records and application logs.\n5. Determine whether the issue is isolated or widespread.",
+        "metadata": {
+            "title": "Inventory Synchronization Failure Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/inventory/inventory_sync_failure_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service"
+            ],
+            "chunk_index": 1,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-015-CHUNK-003",
+        "document_id": "DOC-015",
+        "content": "## 3. Synchronization Failure\n1. Inspect the synchronization job's last run and error category.\n2. Check source and destination record timestamps.\n3. Identify rejected, delayed, or duplicated updates.\n4. Verify database connectivity and storage capacity.\n5. Follow the approved replay or reconciliation procedure.\n6. Preserve evidence before manually correcting records.",
+        "metadata": {
+            "title": "Inventory Synchronization Failure Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/inventory/inventory_sync_failure_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service"
+            ],
+            "chunk_index": 2,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-015-CHUNK-004",
+        "document_id": "DOC-015",
+        "content": "## 4. Slow Inventory Responses\n1. Review API latency and request volume.\n2. Inspect database query performance.\n3. Check resource utilization and connection saturation.\n4. Identify whether latency is affecting Order Management (`SVC-004`).\n5. Coordinate with the Commerce Team on customer and order impact.\n\n## 5. Recovery Verification\nConfirm synchronization has completed, representative stock records are consistent, and Order Management receives current availability responses.",
+        "metadata": {
+            "title": "Inventory Synchronization Failure Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/inventory/inventory_sync_failure_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service"
+            ],
+            "chunk_index": 3,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-015-CHUNK-005",
+        "document_id": "DOC-015",
+        "content": "## 6. Related Documents\n- `service_docs/inventory_service.md`\n- `service_docs/order_management_service.md`\n- `runbooks/common/incident_response_runbook.md`",
+        "metadata": {
+            "title": "Inventory Synchronization Failure Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/inventory/inventory_sync_failure_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service"
+            ],
+            "chunk_index": 4,
+            "total_chunks": 5
+        }
+    },
+    {
+        "chunk_id": "DOC-016-CHUNK-001",
+        "document_id": "DOC-016",
+        "content": "# Order Processing Runbook\n\n## 1. Purpose and Scope\nGuide the Commerce Team through order-processing failures, latency, and dependency-related problems.\n\nPrimary service: Order Management Service (`SVC-004`).",
+        "metadata": {
+            "title": "Order Processing Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/order_management/order_processing_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Order Management Service"
+            ],
+            "chunk_index": 0,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-016-CHUNK-002",
+        "document_id": "DOC-016",
+        "content": "Primary service: Order Management Service (`SVC-004`).\n\n## 2. Initial Assessment\n1. Identify affected order references and time window.\n2. Determine the order state and customer-visible impact.\n3. Check Order Management Service health and logs.\n4. Inspect dependency calls to Payment Service and Inventory Service.\n5. Avoid replaying state-changing requests until the original outcome is known.",
+        "metadata": {
+            "title": "Order Processing Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/order_management/order_processing_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Order Management Service"
+            ],
+            "chunk_index": 1,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-016-CHUNK-003",
+        "document_id": "DOC-016",
+        "content": "## 3. Payment Dependency Problems\n1. Inspect the payment response associated with the order.\n2. Check Payment Service (`SVC-001`) health.\n3. Verify transaction state before retrying.\n4. If authentication validation is implicated, engage Platform Team because Payment Service depends on Authentication Service (`SVC-002`).\n5. Coordinate with Payments Team on transaction recovery.",
+        "metadata": {
+            "title": "Order Processing Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/order_management/order_processing_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Order Management Service"
+            ],
+            "chunk_index": 2,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-016-CHUNK-004",
+        "document_id": "DOC-016",
+        "content": "## 4. Inventory Dependency Problems\n1. Inspect the inventory request and response.\n2. Check Inventory Service (`SVC-005`) health and response latency.\n3. Verify stock data freshness.\n4. Engage the Supply Chain Team for synchronization problems.\n5. Confirm that order state is consistent after recovery.",
+        "metadata": {
+            "title": "Order Processing Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/order_management/order_processing_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Order Management Service"
+            ],
+            "chunk_index": 3,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-016-CHUNK-005",
+        "document_id": "DOC-016",
+        "content": "## 5. Order Processing Latency\nReview request latency, dependency response times, database performance, resource utilization, and timeout/retry patterns. Identify the slowest operation before changing timeout settings.\n\n## 6. Recovery Verification\nVerify representative orders through the normal workflow. Confirm inventory and payment outcomes and check that order state is consistent.",
+        "metadata": {
+            "title": "Order Processing Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/order_management/order_processing_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Order Management Service"
+            ],
+            "chunk_index": 4,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-016-CHUNK-006",
+        "document_id": "DOC-016",
+        "content": "## 7. Related Documents\n- `service_docs/order_management_service.md`\n- `service_docs/payment_service.md`\n- `service_docs/inventory_service.md`\n- `runbooks/common/incident_response_runbook.md`",
+        "metadata": {
+            "title": "Order Processing Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/order_management/order_processing_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Order Management Service"
+            ],
+            "chunk_index": 5,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-017-CHUNK-001",
+        "document_id": "DOC-017",
+        "content": "# Payment Failure Runbook\n\n## 1. Purpose and Scope\nGuide the Payments Team through investigation of payment transaction failures, authentication-related rejections, processing latency, and payment notification issues.\n\nPrimary service: Payment Service (`SVC-001`).",
+        "metadata": {
+            "title": "Payment Failure Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/payment/payment_failure_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Payment Service"
+            ],
+            "chunk_index": 0,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-017-CHUNK-002",
+        "document_id": "DOC-017",
+        "content": "Primary service: Payment Service (`SVC-001`).\n\n## 2. Initial Assessment\n1. Identify affected transaction references and time window.\n2. Determine whether failures are isolated or widespread.\n3. Check Payment Service health and application logs.\n4. Inspect transaction state before retrying.\n5. Identify whether the symptom concerns transaction processing or customer notification.",
+        "metadata": {
+            "title": "Payment Failure Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/payment/payment_failure_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Payment Service"
+            ],
+            "chunk_index": 1,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-017-CHUNK-003",
+        "document_id": "DOC-017",
+        "content": "## 3. Authentication Validation Failures\n1. Inspect Payment Service logs for validation errors.\n2. Check connectivity to Authentication Service (`SVC-002`).\n3. Review validation response categories and timestamps.\n4. Ask the Platform Team to inspect Authentication Service health and configuration.\n5. Confirm recovery with an approved test request.",
+        "metadata": {
+            "title": "Payment Failure Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/payment/payment_failure_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Payment Service"
+            ],
+            "chunk_index": 2,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-017-CHUNK-004",
+        "document_id": "DOC-017",
+        "content": "## 4. Transaction Processing Failures\n1. Inspect transaction processing errors.\n2. Verify database connectivity and transaction state.\n3. Review recent deployment or configuration changes.\n4. Check for timeout and retry patterns.\n5. Confirm whether a transaction already succeeded before retrying.\n\nNever blindly retry a transaction; duplicate processing may occur if idempotency protections are absent or misused.",
+        "metadata": {
+            "title": "Payment Failure Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/payment/payment_failure_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Payment Service"
+            ],
+            "chunk_index": 3,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-017-CHUNK-005",
+        "document_id": "DOC-017",
+        "content": "## 5. Payment Latency\n1. Review API response-time metrics.\n2. Inspect database query latency.\n3. Check Authentication Service response times.\n4. Review resource utilization and request queues.\n5. Determine whether Order Management (`SVC-004`) is timing out.",
+        "metadata": {
+            "title": "Payment Failure Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/payment/payment_failure_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Payment Service"
+            ],
+            "chunk_index": 4,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-017-CHUNK-006",
+        "document_id": "DOC-017",
+        "content": "## 6. Notification Problems\nIf payment succeeded but the customer did not receive a message:\n1. Verify the authoritative transaction outcome.\n2. Check whether a payment notification event was produced.\n3. Engage the Communications Team to investigate Notification Service (`SVC-003`).\n4. Do not mark a successful payment as failed solely because notification delivery failed.",
+        "metadata": {
+            "title": "Payment Failure Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/payment/payment_failure_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Payment Service"
+            ],
+            "chunk_index": 5,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-017-CHUNK-007",
+        "document_id": "DOC-017",
+        "content": "## 7. Escalation\n- Payments Team: transaction processing and Payment Service issues.\n- Platform Team: authentication validation or Authentication Service availability.\n- Communications Team: payment notification delivery.\n\n## 8. Recovery Verification\nVerify Payment Service health, transaction outcomes, authentication connectivity, and the affected order workflow. Monitor for recurring failures.",
+        "metadata": {
+            "title": "Payment Failure Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/payment/payment_failure_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Payment Service"
+            ],
+            "chunk_index": 6,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-017-CHUNK-008",
+        "document_id": "DOC-017",
+        "content": "## 9. Related Documents\n- `service_docs/payment_service.md`\n- `service_docs/authentication_service.md`\n- `service_docs/notification_service.md`\n- `runbooks/common/incident_response_runbook.md`",
+        "metadata": {
+            "title": "Payment Failure Runbook",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/payment/payment_failure_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Payment Service"
+            ],
+            "chunk_index": 7,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-018-CHUNK-001",
+        "document_id": "DOC-018",
+        "content": "# Common Runbook — Service Health Checks\n\n## 1. Purpose\nProvide a repeatable baseline for checking the health of a TechNova service before and during incident investigation.",
+        "metadata": {
+            "title": "Common Runbook — Service Health Checks",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/common/service_health_check_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 0,
+            "total_chunks": 4
+        }
+    },
+    {
+        "chunk_id": "DOC-018-CHUNK-002",
+        "document_id": "DOC-018",
+        "content": "## 2. Baseline Checks\n1. Confirm the service is reachable through its approved health endpoint or monitoring system.\n2. Review current error rate and request latency.\n3. Check CPU, memory, and other relevant resource indicators.\n4. Inspect recent application errors.\n5. Review database connectivity where applicable.\n6. Check the health and response times of recorded dependencies.\n7. Compare current behavior with the normal operating baseline.",
+        "metadata": {
+            "title": "Common Runbook — Service Health Checks",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/common/service_health_check_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 1,
+            "total_chunks": 4
+        }
+    },
+    {
+        "chunk_id": "DOC-018-CHUNK-003",
+        "document_id": "DOC-018",
+        "content": "## 3. Dependency Checks\nUse the service catalog and architecture documentation to identify direct dependencies. Check the dependency from the caller's perspective; a dependency may be healthy in isolation but unreachable from the calling service.\n\n## 4. Evidence Collection\nRecord timestamps, affected service IDs, relevant correlation IDs, error categories, and observed metrics. Do not place secrets or raw authentication tokens in incident records.",
+        "metadata": {
+            "title": "Common Runbook — Service Health Checks",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/common/service_health_check_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 2,
+            "total_chunks": 4
+        }
+    },
+    {
+        "chunk_id": "DOC-018-CHUNK-004",
+        "document_id": "DOC-018",
+        "content": "## 5. Recovery Verification\nAfter mitigation, repeat the baseline checks and verify the business operation that was affected. A healthy process alone does not prove the customer workflow has recovered.\n\n## 6. Related Documents\n- `architecture/system_architecture.md`\n- `runbooks/common/incident_response_runbook.md`",
+        "metadata": {
+            "title": "Common Runbook — Service Health Checks",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/runbooks/common/service_health_check_runbook.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [],
+            "chunk_index": 3,
+            "total_chunks": 4
+        }
+    },
+    {
+        "chunk_id": "DOC-019-CHUNK-001",
+        "document_id": "DOC-019",
+        "content": "# Authentication Service\n\n## 1. Service Overview\nThe Authentication Service authenticates users and validates tokens used by platform services.\n\n- Service ID: `SVC-002`\n- Owning team: Platform Team (`TEAM-002`)\n- Status: ACTIVE\n- Criticality: CRITICAL",
+        "metadata": {
+            "title": "Authentication Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/authentication_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service"
+            ],
+            "chunk_index": 0,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-019-CHUNK-002",
+        "document_id": "DOC-019",
+        "content": "## 2. Responsibilities\n- Authenticate users.\n- Validate authentication tokens.\n- Check token validity and expiration.\n- Return validation outcomes to calling services.\n- Maintain authentication-related security records.\n- Support secure access to internal platform capabilities.\n\n## 3. Direct Dependencies\nNo direct service dependencies are recorded for the Authentication Service in the initial service catalog.",
+        "metadata": {
+            "title": "Authentication Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/authentication_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service"
+            ],
+            "chunk_index": 1,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-019-CHUNK-003",
+        "document_id": "DOC-019",
+        "content": "## 4. Dependent Services\n### Payment Service (`SVC-001`)\nThe Payment Service depends on Authentication Service token validation during payment processing. Validation failures can cause payment requests to be rejected.",
+        "metadata": {
+            "title": "Authentication Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/authentication_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service"
+            ],
+            "chunk_index": 2,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-019-CHUNK-004",
+        "document_id": "DOC-019",
+        "content": "## 5. Typical Validation Flow\n1. A calling service submits a token for validation.\n2. The Authentication Service checks token format and validity.\n3. It verifies expiration and applicable validation rules.\n4. It returns a validation result.\n5. The calling service proceeds or rejects the request based on that result.",
+        "metadata": {
+            "title": "Authentication Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/authentication_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service"
+            ],
+            "chunk_index": 3,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-019-CHUNK-005",
+        "document_id": "DOC-019",
+        "content": "## 6. Known Failure Scenarios\n### Token validation failure\nRequests may be rejected because of invalid or expired tokens, configuration errors, inconsistent signing or validation settings, or defects in validation logic.\n\n### Service unavailability\nIf the Authentication Service is unavailable, dependent operations that require token validation may fail. Payment processing is a known affected workflow.",
+        "metadata": {
+            "title": "Authentication Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/authentication_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service"
+            ],
+            "chunk_index": 4,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-019-CHUNK-006",
+        "document_id": "DOC-019",
+        "content": "## 7. Troubleshooting Guidance\n1. Check service health and availability.\n2. Inspect authentication application logs.\n3. Review validation errors and timestamps.\n4. Verify token expiration and validation configuration.\n5. Review recent deployment or configuration changes.\n6. Check connectivity from the calling service.\n7. Coordinate with the Payments Team if payment requests are affected.\n\nNever include raw tokens, passwords, or other secrets in logs or incident notes.",
+        "metadata": {
+            "title": "Authentication Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/authentication_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service"
+            ],
+            "chunk_index": 5,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-019-CHUNK-007",
+        "document_id": "DOC-019",
+        "content": "Never include raw tokens, passwords, or other secrets in logs or incident notes.\n\n## 8. Ownership and Escalation\nThe Platform Team owns authentication availability, token validation behavior, and security configuration. Coordinate with the Payments Team when authentication problems interrupt payment processing.",
+        "metadata": {
+            "title": "Authentication Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/authentication_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service"
+            ],
+            "chunk_index": 6,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-019-CHUNK-008",
+        "document_id": "DOC-019",
+        "content": "## 9. Related Documents\n- `service_docs/payment_service.md`\n- `architecture/system_architecture.md`\n- `runbooks/authentication/authentication_failure_runbook.md`\n- `postmortems/INC-004_authentication_service_outage.md`",
+        "metadata": {
+            "title": "Authentication Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/authentication_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Authentication Service"
+            ],
+            "chunk_index": 7,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-020-CHUNK-001",
+        "document_id": "DOC-020",
+        "content": "# Inventory Service\n\n## 1. Service Overview\nThe Inventory Service maintains product stock information and provides availability data to the commerce platform.\n\n- Service ID: `SVC-005`\n- Owning team: Supply Chain Team (`TEAM-005`)\n- Status: ACTIVE\n- Criticality: HIGH",
+        "metadata": {
+            "title": "Inventory Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/inventory_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service"
+            ],
+            "chunk_index": 0,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-020-CHUNK-002",
+        "document_id": "DOC-020",
+        "content": "## 2. Responsibilities\n- Maintain product inventory quantities.\n- Provide stock availability information.\n- Process stock updates.\n- Synchronize inventory information.\n- Detect and investigate inventory inconsistencies.\n- Provide inventory status to dependent services.\n\n## 3. Direct Dependencies\nNo direct internal service dependencies are recorded for Inventory Service in the initial service catalog.",
+        "metadata": {
+            "title": "Inventory Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/inventory_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service"
+            ],
+            "chunk_index": 1,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-020-CHUNK-003",
+        "document_id": "DOC-020",
+        "content": "## 4. Dependent Services\n### Order Management Service (`SVC-004`)\nThe Order Management Service depends on Inventory Service availability information when validating product requests.\n\n## 5. Typical Availability Flow\n1. Order Management submits a product availability request.\n2. Inventory Service validates the product reference.\n3. It retrieves the current available quantity.\n4. It returns an availability result.\n5. Stock changes are processed and synchronized according to inventory rules.",
+        "metadata": {
+            "title": "Inventory Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/inventory_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service"
+            ],
+            "chunk_index": 2,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-020-CHUNK-004",
+        "document_id": "DOC-020",
+        "content": "## 6. Known Failure Scenarios\n### Inventory synchronization failure\nStock updates may be delayed, rejected, or inconsistently propagated. This can lead to stale availability information.\n\n### Slow inventory responses\nDatabase latency, processing backlogs, or resource constraints may increase response times and delay order processing.",
+        "metadata": {
+            "title": "Inventory Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/inventory_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service"
+            ],
+            "chunk_index": 3,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-020-CHUNK-005",
+        "document_id": "DOC-020",
+        "content": "## 7. Troubleshooting Guidance\n1. Check Inventory Service health and application logs.\n2. Inspect synchronization job status and recent failures.\n3. Compare relevant stock records and update timestamps.\n4. Check database query latency and resource utilization.\n5. Review API response times and timeouts.\n6. Determine whether Order Management is receiving stale or slow responses.\n7. Coordinate with the Commerce Team if order processing is affected.",
+        "metadata": {
+            "title": "Inventory Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/inventory_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service"
+            ],
+            "chunk_index": 4,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-020-CHUNK-006",
+        "document_id": "DOC-020",
+        "content": "## 8. Ownership and Escalation\nThe Supply Chain Team owns inventory data reliability, stock synchronization, and service performance. Coordinate with the Commerce Team when inventory issues affect orders.\n\n## 9. Related Documents\n- `service_docs/order_management_service.md`\n- `architecture/system_architecture.md`\n- `runbooks/inventory/inventory_sync_failure_runbook.md`\n- `postmortems/INC-003_inventory_synchronization_failure.md`",
+        "metadata": {
+            "title": "Inventory Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/inventory_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Inventory Service"
+            ],
+            "chunk_index": 5,
+            "total_chunks": 6
+        }
+    },
+    {
+        "chunk_id": "DOC-021-CHUNK-001",
+        "document_id": "DOC-021",
+        "content": "# Notification Service\n\n## 1. Service Overview\nThe Notification Service delivers transactional and operational messages to TechNova customers, initially through email.\n\n- Service ID: `SVC-003`\n- Owning team: Communications Team (`TEAM-003`)\n- Status: ACTIVE\n- Criticality: MEDIUM",
+        "metadata": {
+            "title": "Notification Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/notification_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Notification Service"
+            ],
+            "chunk_index": 0,
+            "total_chunks": 7
+        }
+    },
+    {
+        "chunk_id": "DOC-021-CHUNK-002",
+        "document_id": "DOC-021",
+        "content": "## 2. Responsibilities\n- Accept notification events from internal services.\n- Validate notification requests and recipient details.\n- Prepare messages for configured delivery channels.\n- Submit messages to the delivery provider.\n- Track delivery outcomes.\n- Handle failed delivery attempts according to retry policy.",
+        "metadata": {
+            "title": "Notification Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/notification_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Notification Service"
+            ],
+            "chunk_index": 1,
+            "total_chunks": 7
+        }
+    },
+    {
+        "chunk_id": "DOC-021-CHUNK-003",
+        "document_id": "DOC-021",
+        "content": "## 3. Direct Dependencies\nNo direct service dependencies are recorded for the Notification Service in the initial service catalog. External delivery-provider integrations are operational dependencies but are not represented in the initial internal service-dependency table.\n\n## 4. Event Sources\n### Payment Service (`SVC-001`)\nThe Payment Service sends payment-related notification events. A notification failure may delay customer communication even when the payment itself succeeded.",
+        "metadata": {
+            "title": "Notification Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/notification_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Notification Service"
+            ],
+            "chunk_index": 2,
+            "total_chunks": 7
+        }
+    },
+    {
+        "chunk_id": "DOC-021-CHUNK-004",
+        "document_id": "DOC-021",
+        "content": "## 5. Typical Delivery Flow\n1. An internal service emits a notification event.\n2. The Notification Service validates the event and recipient.\n3. It prepares the message.\n4. It submits the message to the configured delivery provider.\n5. It records the provider response and delivery status.\n6. Eligible failures may be retried according to policy.\n\n## 6. Known Failure Scenarios\n### Notification delivery delay\nProvider degradation, processing backlogs, or retry queues can delay messages.",
+        "metadata": {
+            "title": "Notification Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/notification_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Notification Service"
+            ],
+            "chunk_index": 3,
+            "total_chunks": 7
+        }
+    },
+    {
+        "chunk_id": "DOC-021-CHUNK-005",
+        "document_id": "DOC-021",
+        "content": "### Notification delivery failure\nInvalid recipient details, provider rejection, configuration problems, or message-processing errors can prevent delivery.",
+        "metadata": {
+            "title": "Notification Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/notification_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Notification Service"
+            ],
+            "chunk_index": 4,
+            "total_chunks": 7
+        }
+    },
+    {
+        "chunk_id": "DOC-021-CHUNK-006",
+        "document_id": "DOC-021",
+        "content": "## 7. Troubleshooting Guidance\n1. Confirm whether the underlying business event occurred.\n2. Inspect the notification request and processing status.\n3. Check queue depth and age of the oldest pending message.\n4. Review provider response codes and connectivity.\n5. Validate recipient details without exposing unnecessary personal data.\n6. Inspect retry and dead-letter records.\n7. Coordinate with the source service team if events are not being produced.",
+        "metadata": {
+            "title": "Notification Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/notification_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Notification Service"
+            ],
+            "chunk_index": 5,
+            "total_chunks": 7
+        }
+    },
+    {
+        "chunk_id": "DOC-021-CHUNK-007",
+        "document_id": "DOC-021",
+        "content": "## 8. Ownership and Escalation\nThe Communications Team owns notification delivery reliability and provider integration. Coordinate with the Payments Team when payment events are missing or malformed.\n\n## 9. Related Documents\n- `service_docs/payment_service.md`\n- `architecture/system_architecture.md`\n- `runbooks/notification/notification_delivery_runbook.md`\n- `postmortems/INC-002_notification_delivery_delay.md`",
+        "metadata": {
+            "title": "Notification Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/notification_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Notification Service"
+            ],
+            "chunk_index": 6,
+            "total_chunks": 7
+        }
+    },
+    {
+        "chunk_id": "DOC-022-CHUNK-001",
+        "document_id": "DOC-022",
+        "content": "# Order Management Service\n\n## 1. Service Overview\nThe Order Management Service coordinates the customer order lifecycle, including inventory checks and payment processing.\n\n- Service ID: `SVC-004`\n- Owning team: Commerce Team (`TEAM-004`)\n- Status: ACTIVE\n- Criticality: HIGH",
+        "metadata": {
+            "title": "Order Management Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/order_management_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Order Management Service"
+            ],
+            "chunk_index": 0,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-022-CHUNK-002",
+        "document_id": "DOC-022",
+        "content": "## 2. Responsibilities\n- Accept and validate customer order requests.\n- Coordinate product availability checks.\n- Initiate payment processing.\n- Track order state and processing outcomes.\n- Handle failures from dependent services.\n- Provide order status information.\n\n## 3. Direct Dependencies\n### Payment Service (`SVC-001`)\nThe Order Management Service depends on Payment Service transaction processing to determine whether an order can progress.",
+        "metadata": {
+            "title": "Order Management Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/order_management_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Order Management Service"
+            ],
+            "chunk_index": 1,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-022-CHUNK-003",
+        "document_id": "DOC-022",
+        "content": "### Inventory Service (`SVC-005`)\nThe Order Management Service depends on Inventory Service availability information when validating requested products.\n\n## 4. Typical Order Flow\n1. Receive and validate an order.\n2. Request inventory availability.\n3. Initiate payment processing.\n4. Receive the payment result.\n5. Update order state according to business rules.\n6. Return the order outcome to the caller.",
+        "metadata": {
+            "title": "Order Management Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/order_management_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Order Management Service"
+            ],
+            "chunk_index": 2,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-022-CHUNK-004",
+        "document_id": "DOC-022",
+        "content": "Payment and inventory operations may be orchestrated differently depending on the implementation. This document describes the logical dependencies, not a guarantee of exact runtime sequencing.\n\n## 5. Known Failure Scenarios\n### Order processing latency\nSlow responses from Payment Service or Inventory Service can increase order-processing time.\n\n### Inventory synchronization inconsistency\nStale or inconsistent stock information can cause incorrect availability decisions.",
+        "metadata": {
+            "title": "Order Management Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/order_management_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Order Management Service"
+            ],
+            "chunk_index": 3,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-022-CHUNK-005",
+        "document_id": "DOC-022",
+        "content": "### Payment failure\nA rejected or failed payment can prevent an order from progressing to its completed state.",
+        "metadata": {
+            "title": "Order Management Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/order_management_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Order Management Service"
+            ],
+            "chunk_index": 4,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-022-CHUNK-006",
+        "document_id": "DOC-022",
+        "content": "## 6. Troubleshooting Guidance\n1. Identify affected order IDs and the time window.\n2. Check Order Management Service health and logs.\n3. Inspect the order's current state before retrying.\n4. Check Inventory Service availability and response time.\n5. Check Payment Service status and transaction outcome.\n6. Identify which dependency is contributing to the failure.\n7. Coordinate with the relevant owning team.",
+        "metadata": {
+            "title": "Order Management Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/order_management_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Order Management Service"
+            ],
+            "chunk_index": 5,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-022-CHUNK-007",
+        "document_id": "DOC-022",
+        "content": "Avoid retrying state-changing operations without checking whether the original request already succeeded.\n\n## 7. Ownership and Escalation\nThe Commerce Team owns order lifecycle behavior. Coordinate with the Payments Team for payment failures and the Supply Chain Team for inventory inconsistencies.",
+        "metadata": {
+            "title": "Order Management Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/order_management_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Order Management Service"
+            ],
+            "chunk_index": 6,
+            "total_chunks": 8
+        }
+    },
+    {
+        "chunk_id": "DOC-022-CHUNK-008",
+        "document_id": "DOC-022",
+        "content": "## 8. Related Documents\n- `service_docs/payment_service.md`\n- `service_docs/inventory_service.md`\n- `architecture/system_architecture.md`\n- `runbooks/order_management/order_processing_runbook.md`\n- `postmortems/INC-005_order_processing_latency.md`",
+        "metadata": {
+            "title": "Order Management Service",
+            "document_type": "MARKDOWN",
+            "storage_uri": "data/raw/markdown/service_docs/order_management_service.md",
+            "access_level": "INTERNAL",
+            "version": 1,
+            "related_services": [
+                "Order Management Service"
+            ],
+            "chunk_index": 7,
+            "total_chunks": 8
+        }
+    }
+]

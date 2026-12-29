@@ -1,0 +1,156 @@
+[
+  {
+    "id": "Q001",
+    "question": "A payment is rejected because of token validation errors. What should the Payments Team check?",
+    "relevant_chunk_ids": ["DOC-017-CHUNK-003"]
+  },
+  {
+    "id": "Q002",
+    "question": "What precautions should be taken before retrying a failed transaction?",
+    "relevant_chunk_ids": ["DOC-017-CHUNK-004"]
+  },
+  {
+    "id": "Q003",
+    "question": "How should slow payment processing be investigated?",
+    "relevant_chunk_ids": ["DOC-017-CHUNK-005"]
+  },
+  {
+    "id": "Q004",
+    "question": "What should happen if a payment succeeds but the customer gets no message?",
+    "relevant_chunk_ids": ["DOC-017-CHUNK-006"]
+  },
+  {
+    "id": "Q005",
+    "question": "Which business operations suffer when tokens cannot be validated?",
+    "relevant_chunk_ids": ["DOC-003-CHUNK-011"]
+  },
+  {
+    "id": "Q006",
+    "question": "Who looks after product stock, and how critical is that service?",
+    "relevant_chunk_ids": ["DOC-020-CHUNK-001"]
+  },
+  {
+    "id": "Q007",
+    "question": "What classification levels can an internal document have?",
+    "relevant_chunk_ids": ["DOC-006-CHUNK-001"]
+  },
+  {
+    "id": "Q008",
+    "question": "Which details must be kept for every registered document?",
+    "relevant_chunk_ids": ["DOC-006-CHUNK-004"]
+  },
+  {
+    "id": "Q009",
+    "question": "Which factors decide how severe an incident is?",
+    "relevant_chunk_ids": ["DOC-007-CHUNK-002"]
+  },
+  {
+    "id": "Q010",
+    "question": "What information has to be written down in an incident record?",
+    "relevant_chunk_ids": ["DOC-007-CHUNK-003"]
+  },
+  {
+    "id": "Q011",
+    "question": "How should the Platform Team troubleshoot rejected tokens?",
+    "relevant_chunk_ids": ["DOC-013-CHUNK-003"]
+  },
+  {
+    "id": "Q012",
+    "question": "What steps apply when stock updates fail to synchronize?",
+    "relevant_chunk_ids": ["DOC-015-CHUNK-003"]
+  },
+  {
+    "id": "Q013",
+    "question": "How should slow stock availability responses be investigated?",
+    "relevant_chunk_ids": ["DOC-015-CHUNK-004"]
+  },
+  {
+    "id": "Q014",
+    "question": "What should be checked when an email cannot be delivered at all?",
+    "relevant_chunk_ids": ["DOC-005-CHUNK-003"]
+  },
+  {
+    "id": "Q015",
+    "question": "How is a backlog of late customer messages investigated?",
+    "relevant_chunk_ids": ["DOC-005-CHUNK-002"]
+  },
+  {
+    "id": "Q016",
+    "question": "What baseline checks show whether a service is healthy?",
+    "relevant_chunk_ids": ["DOC-018-CHUNK-002"]
+  },
+  {
+    "id": "Q017",
+    "question": "When did the payment processing failure incident start and end?",
+    "relevant_chunk_ids": ["DOC-008-CHUNK-001"]
+  },
+  {
+    "id": "Q018",
+    "question": "Has the cause of the stock synchronization incident been confirmed?",
+    "relevant_chunk_ids": ["DOC-010-CHUNK-003"]
+  },
+  {
+    "id": "Q019",
+    "question": "What caused the slow order processing incident?",
+    "relevant_chunk_ids": ["DOC-012-CHUNK-003"]
+  },
+  {
+    "id": "Q020",
+    "question": "What follow-up work came out of the delayed email incident?",
+    "relevant_chunk_ids": ["DOC-009-CHUNK-005"]
+  },
+  {
+    "id": "Q021",
+    "question": "Which team owns the service that validates tokens for payments?",
+    "relevant_chunk_ids": ["DOC-003-CHUNK-007", "DOC-019-CHUNK-001"]
+  },
+  {
+    "id": "Q022",
+    "question": "Which services does order processing depend on, and which teams own them?",
+    "relevant_chunk_ids": [
+      "DOC-022-CHUNK-002",
+      "DOC-022-CHUNK-003",
+      "DOC-003-CHUNK-005"
+    ]
+  },
+  {
+    "id": "Q023",
+    "question": "After the authentication outage, what should be examined and how is recovery verified?",
+    "relevant_chunk_ids": ["DOC-011-CHUNK-003", "DOC-013-CHUNK-005"]
+  },
+  {
+    "id": "Q024",
+    "question": "For the open order latency incident, who investigates what, and how should latency be analysed?",
+    "relevant_chunk_ids": ["DOC-012-CHUNK-003", "DOC-016-CHUNK-005"]
+  },
+  {
+    "id": "Q025",
+    "question": "Which services did the stock synchronization incident affect, and how should such a failure be handled?",
+    "relevant_chunk_ids": ["DOC-010-CHUNK-001", "DOC-015-CHUNK-003"]
+  },
+  {
+    "id": "Q026",
+    "question": "Emails about payments were late. Does that mean payments failed, and what should be verified?",
+    "relevant_chunk_ids": ["DOC-009-CHUNK-002", "DOC-017-CHUNK-006"]
+  },
+  {
+    "id": "Q027",
+    "question": "How many days of annual leave does an employee get?",
+    "relevant_chunk_ids": []
+  },
+  {
+    "id": "Q028",
+    "question": "How long does a customer have to request a refund?",
+    "relevant_chunk_ids": []
+  },
+  {
+    "id": "Q029",
+    "question": "Which cloud provider hosts TechNova's platform?",
+    "relevant_chunk_ids": []
+  },
+  {
+    "id": "Q030",
+    "question": "What is the monthly uptime target of the Payment Service?",
+    "relevant_chunk_ids": []
+  }
+]

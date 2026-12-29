@@ -1,0 +1,27 @@
+[
+  {
+    "id": "Q001",
+    "question": "How should authentication validation failures be investigated?",
+    "relevant_chunk_ids": ["DOC-017-CHUNK-003"]
+  },
+  {
+    "id": "Q002",
+    "question": "What precautions should be taken before retrying a failed transaction?",
+    "relevant_chunk_ids": ["DOC-017-CHUNK-004"]
+  },
+  {
+    "id": "Q003",
+    "question": "How should payment processing latency be investigated?",
+    "relevant_chunk_ids": ["DOC-017-CHUNK-005"]
+  },
+  {
+    "id": "Q004",
+    "question": "What should happen if payment succeeds but notification delivery fails?",
+    "relevant_chunk_ids": ["DOC-017-CHUNK-006"]
+  },
+  {
+    "id": "Q005",
+    "question": "What happens when the Authentication Service becomes unavailable?",
+    "relevant_chunk_ids": ["DOC-003-CHUNK-011"]
+  }
+]

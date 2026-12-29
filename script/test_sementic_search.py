@@ -7,7 +7,7 @@ from enterprise_knowledge.vectorStore.qdrant_client import client
 
 def main():
 
-    question = "Explain payment service architecture?"
+    question = "How should payment processing latency be investigated?"
 
     results = search_similar_chunks(question)
 
