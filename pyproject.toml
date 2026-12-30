@@ -20,6 +20,7 @@ dependencies = [
     "sentence-transformers",
     "qdrant-client",
     "portalocker",
+    "langchain-openrouter",
 ]
 
 [project.optional-dependencies]

@@ -1,0 +1,184 @@
+[
+    {
+        "question_id": "Q001",
+        "question": "A payment is rejected because of token validation errors. What should the Payments Team check?",
+        "answerability": "answerable",
+        "category": "procedural",
+        "generated_answer": "Answer:\nThe Payments Team should inspect the Payment Service logs for validation errors, check connectivity to the Authentication Service, review validation response categories and timestamps, and ask the Platform Team to inspect the health and configuration of the Authentication Service.\n\nSources:\n1. Source 1: Document ID DOC-017\n2. Source 2: Document ID DOC-001"
+    },
+    {
+        "question_id": "Q002",
+        "question": "What precautions should be taken before retrying a failed transaction?",
+        "answerability": "answerable",
+        "category": "procedural",
+        "generated_answer": "Answer:\nBefore retrying a failed transaction, it is important to take the following precautions: \n1. Inspect the transaction state to confirm whether the transaction has already succeeded.\n2. Verify database connectivity and the current transaction state.\n3. Do not blindly retry the payment; first establish whether the original transaction completed to avoid duplicate processing.\n\nSources:\n1. Source 1: DOC-017\n2. Source 2: DOC-001"
+    },
+    {
+        "question_id": "Q003",
+        "question": "How should slow payment processing be investigated?",
+        "answerability": "answerable",
+        "category": "procedural",
+        "generated_answer": "Answer:\nSlow payment processing should be investigated by reviewing API response-time metrics, database query latency, Authentication Service response times, resource utilization, request queues, and checking if Order Management is timing out. Additionally, it is important to check database and dependency response times to determine if the issue is related to payment processing or notification delivery.\n\nSources:\n1. Source 1: Document ID DOC-017\n2. Source 2: Document ID DOC-001"
+    },
+    {
+        "question_id": "Q004",
+        "question": "What should happen if a payment succeeds but the customer gets no message?",
+        "answerability": "answerable",
+        "category": "procedural",
+        "generated_answer": "Answer:\nIf a payment succeeds but the customer does not receive a message, it is important to verify the authoritative transaction outcome and check whether a payment notification event was produced. Additionally, the Communications Team should be engaged to investigate the Notification Service, as a notification delivery problem does not necessarily indicate that the payment transaction failed; the transaction status should be verified separately from the notification delivery status.\n\nSources:\n1. Source 1: DOC-017\n2. Source 2: DOC-001"
+    },
+    {
+        "question_id": "Q005",
+        "question": "Which business operations can be affected when authentication tokens cannot be validated?",
+        "answerability": "answerable",
+        "category": "relationship",
+        "generated_answer": "Answer:\nWhen authentication tokens cannot be validated, it can cause Payment Service requests to fail. Since Order Management depends on the Payment Service, this failure can also affect the completion of orders.\n\nSources:\n1. Source 1 - Document ID: DOC-003"
+    },
+    {
+        "question_id": "Q006",
+        "question": "Which team owns the Inventory Service, and what is its criticality?",
+        "answerability": "answerable",
+        "category": "factual",
+        "generated_answer": "Answer:\nThe Supply Chain Team owns the Inventory Service, and its criticality is classified as HIGH.\n\nSources:\nSource 1: DOC-020, Chunk ID: Not specified"
+    },
+    {
+        "question_id": "Q007",
+        "question": "What document access classification levels are defined by TechNova's policy?",
+        "answerability": "answerable",
+        "category": "factual",
+        "generated_answer": "Answer:\nTechNova's document access classification levels defined by the policy are PUBLIC, INTERNAL, CONFIDENTIAL, and RESTRICTED.\n\nSources:\n1. DOC-006, Chunk ID: Not specified"
+    },
+    {
+        "question_id": "Q008",
+        "question": "What metadata should be maintained for every registered document?",
+        "answerability": "answerable",
+        "category": "factual",
+        "generated_answer": "Answer:\nEvery registered document should maintain the following metadata: a stable identifier, title, type, storage URI, access level, version, and timestamps. Additionally, related service references are maintained in the structured database.\n\nSources:\n1. DOC-006, Chunk ID: Not specified"
+    },
+    {
+        "question_id": "Q009",
+        "question": "Which factors determine an incident's severity?",
+        "answerability": "answerable",
+        "category": "incident_analysis",
+        "generated_answer": "Answer:\nAn incident's severity is determined by customer impact, business impact, scope, duration, and available workarounds. While service criticality is an input, it does not determine severity by itself.\n\nSources:\nSource 1: DOC-007, Chunk ID: Not specified"
+    },
+    {
+        "question_id": "Q010",
+        "question": "What information should an incident record contain?",
+        "answerability": "answerable",
+        "category": "incident_analysis",
+        "generated_answer": "Answer:\nAn incident record should contain the following information: a unique identifier, summary and observed symptoms, start time and known resolution time, severity and current status, affected services, relevant teams, evidence, decisions, and follow-up actions.\n\nSources:\n1. DOC-007, Chunk ID: Not specified"
+    },
+    {
+        "question_id": "Q011",
+        "question": "How should the Platform Team troubleshoot rejected authentication tokens?",
+        "answerability": "answerable",
+        "category": "procedural",
+        "generated_answer": "Answer:\nThe Platform Team should troubleshoot rejected authentication tokens by following these steps: check the token expiration and issuer/audience expectations, validate the configuration and key/certificate availability through secure procedures, compare failures across different callers, and review any recent changes in token issuance or validation.\n\nSources:\n1. DOC-013, Chunk ID: Not specified"
+    },
+    {
+        "question_id": "Q012",
+        "question": "What steps should be followed when inventory updates fail to synchronize?",
+        "answerability": "answerable",
+        "category": "procedural",
+        "generated_answer": "Answer:\nWhen inventory updates fail to synchronize, the following steps should be followed: \n1. Inspect the last job run and error category.\n2. Compare source and destination record timestamps.\n3. Identify any rejected, delayed, or duplicated updates.\n4. Verify database connectivity and storage capacity.\n5. Use approved replay or reconciliation procedures while preserving evidence.\n\nSources:\nSource 1: Document ID: DOC-015, Chunk ID: Not specified."
+    },
+    {
+        "question_id": "Q013",
+        "question": "How should slow Inventory Service responses be investigated?",
+        "answerability": "answerable",
+        "category": "procedural",
+        "generated_answer": "Answer:\nSlow Inventory Service responses should be investigated by reviewing API latency and request volume, inspecting database query performance, checking resource utilization and connection saturation, determining the impact on Order Management, and coordinating with the Commerce Team.\n\nSources:\n1. DOC-015, Chunk ID: Not specified"
+    },
+    {
+        "question_id": "Q014",
+        "question": "What should be checked when an email notification cannot be delivered?",
+        "answerability": "answerable",
+        "category": "procedural",
+        "generated_answer": "Answer:\nWhen an email notification cannot be delivered, the following should be checked: inspect provider response categories, validate recipient information using privacy practices, check message formatting and template errors, inspect failed and dead-letter records, and retry only under the approved retry policy.\n\nSources:\n1. DOC-005, Chunk ID: Not specified"
+    },
+    {
+        "question_id": "Q015",
+        "question": "How should a backlog of delayed customer messages be investigated?",
+        "answerability": "answerable",
+        "category": "procedural",
+        "generated_answer": "Answer:\nTo investigate a backlog of delayed customer messages, you should inspect the processing backlog, evaluate provider response times and availability, assess worker health and resource utilization, analyze retry volume and backoff behavior, estimate the scope of affected messages, and coordinate with the source service team if events are not arriving.\n\nSources:\n1. DOC-005, Chunk ID: Not specified"
+    },
+    {
+        "question_id": "Q016",
+        "question": "Which baseline checks help determine whether a service is healthy?",
+        "answerability": "answerable",
+        "category": "procedural",
+        "generated_answer": "Answer:\nThe baseline checks that help determine whether a service is healthy include reachability/health endpoint, error rate and request latency, CPU/memory and other resources, recent application errors, database connectivity, dependency health/response times, and comparison with normal operating baseline.\n\nSources:\n1. DOC-018, Chunk ID: Not specified"
+    },
+    {
+        "question_id": "Q017",
+        "question": "When did the payment processing failure incident start and when was it resolved?",
+        "answerability": "answerable",
+        "category": "factual",
+        "generated_answer": "Answer:\nThe payment processing failure incident, referred to as INC-001, started on December 1, 2026, at 10:00 (UTC+05:30) and was resolved on the same day at 11:30 (UTC+05:30).\n\nSources:\n1. Document ID: DOC-008, Chunk ID: Not specified"
+    },
+    {
+        "question_id": "Q018",
+        "question": "Has the root cause of the inventory synchronization incident been confirmed?",
+        "answerability": "answerable",
+        "category": "incident_analysis",
+        "generated_answer": "Answer:\nNo, the root cause of the inventory synchronization incident (INC-003) has not been confirmed. It is explicitly recorded as not yet confirmed, with suspected synchronization or database mechanisms not treated as established facts.\n\nSources:\n1. Source 1 - Document ID: DOC-010, Chunk ID: Not specified"
+    },
+    {
+        "question_id": "Q019",
+        "question": "What is currently known about the cause of the order processing latency incident, and has its root cause been confirmed?",
+        "answerability": "answerable",
+        "category": "incident_analysis",
+        "generated_answer": "Answer:\nThe cause of the order processing latency incident is currently not confirmed. The incident record (INC-005) indicates that slow payment responses and slow inventory responses are impacts involving related services, but it does not establish the underlying cause.\n\nSources:\n1. Source 1: Document ID: DOC-012, Chunk ID: Not specified."
+    },
+    {
+        "question_id": "Q020",
+        "question": "What follow-up actions were recorded after the delayed email notification incident?",
+        "answerability": "answerable",
+        "category": "incident_analysis",
+        "generated_answer": "Answer:\nThe follow-up actions recorded for the delayed email notification incident (INC-002) are to add or review backlog and provider-latency alerts, document notification retry and dead-letter procedures, and ensure support teams can verify the underlying transaction independently.\n\nSources:\nSource 1: Document ID: DOC-009, Chunk ID: Not specified"
+    },
+    {
+        "question_id": "Q021",
+        "question": "Which team owns the service that validates tokens for payments?",
+        "answerability": "answerable",
+        "category": "relationship",
+        "generated_answer": "Answer:\nThe team that owns the service that validates tokens for payments is the Platform Team, which is responsible for the Authentication Service.\n\nSources:\n1. Source 1: Document ID DOC-019\n2. Source 2: Document ID DOC-003"
+    },
+    {
+        "question_id": "Q022",
+        "question": "Which services does Order Management depend on, and which teams own those services?",
+        "answerability": "answerable",
+        "category": "multi_hop",
+        "generated_answer": "Answer:\nOrder Management Service depends on Payment Service and Inventory Service. Payment Service is owned by the Payments Team, while Inventory Service is owned by the Supply Chain Team.\n\nSources:\n1. Source 1: Document ID DOC-022\n2. Source 2: Document ID DOC-003"
+    },
+    {
+        "question_id": "Q023",
+        "question": "After the Authentication Service outage, what should be examined and how should recovery be verified?",
+        "answerability": "answerable",
+        "category": "multi_hop",
+        "generated_answer": "Answer:\nAfter the Authentication Service outage, the Platform Team should examine the availability of the Authentication Service, application and infrastructure logs, and any recent changes. To verify recovery, it is necessary to check service health, perform an approved token-validation test, and have the Payments Team confirm that payment requests complete through the normal workflow.\n\nSources:\n1. Document ID: DOC-011, Chunk ID: Not specified\n2. Document ID: DOC-013, Chunk ID: Not specified"
+    },
+    {
+        "question_id": "Q024",
+        "question": "For the open order latency incident, which teams investigate which services, and how should latency be analysed?",
+        "answerability": "answerable",
+        "category": "multi_hop",
+        "generated_answer": "Answer:\nFor the open order latency incident (INC-005), the Commerce Team investigates slow operations in the order workflow, the Payments Team investigates Payment Service response times, and the Supply Chain Team investigates Inventory Service response times. To analyze latency, the order processing latency analysis should review request latency, dependency response times, database performance, resource utilization, and timeout/retry patterns, identifying the slowest operation before changing timeout settings.\n\nSources:\n1. Source 1: Document ID DOC-012\n2. Source 2: Document ID DOC-016"
+    },
+    {
+        "question_id": "Q025",
+        "question": "Which services were affected by the inventory synchronization incident, and how should this type of failure be handled?",
+        "answerability": "answerable",
+        "category": "multi_hop",
+        "generated_answer": "Answer:\nThe services affected by the inventory synchronization incident (INC-003) are the Inventory Service and Order Management Service, although the root cause remains unconfirmed [Source 1]. To handle this type of failure, the following steps should be taken: inspect job run/error categories, compare source/destination timestamps, identify rejected/delayed/duplicated updates, verify database connectivity and storage, follow approved replay/reconciliation procedures, and preserve evidence before making manual corrections [Source 2].\n\nSources:\n1. Document ID: DOC-010, Chunk ID: Not specified\n2. Document ID: DOC-015, Chunk ID: Not specified"
+    },
+    {
+        "question_id": "Q026",
+        "question": "If payment-related emails are delayed, does that prove the payment failed, and what should be verified?",
+        "answerability": "answerable",
+        "category": "multi_hop",
+        "generated_answer": "Answer:\nDelayed payment-related emails do not prove that the payment failed. It is important to verify the authoritative transaction outcome and whether a notification event was produced, rather than marking a successful payment as failed solely due to notification delivery issues.\n\nSources:\n1. Source 1: Document ID DOC-009\n2. Source 2: Document ID DOC-017"
+    }
+]
